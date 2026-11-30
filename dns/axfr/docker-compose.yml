@@ -13,3 +13,15 @@ services:
       - ./db.lab.test:/etc/bind/db.lab.test:ro
 
     restart: unless-stopped
+
+    networks:
+      default:
+        ipv4_address: 172.22.0.2
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.22.0.0/16
+          gateway: 172.22.0.1
