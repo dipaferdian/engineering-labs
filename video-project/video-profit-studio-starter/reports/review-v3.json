@@ -1,0 +1,59 @@
+{
+  "revision": 3,
+  "videoFile": "output/hook-v3.mp4",
+  "actualMp4Reviewed": true,
+  "visualEvidenceInspected": true,
+  "narrationRecorded": false,
+  "wordTimingVerified": false,
+  "noOffTargetPointers": true,
+  "factualClaimsVerified": true,
+  "mediaRightsReviewed": false,
+  "noBlockingAudioOrVisualDefects": false,
+  "humanApproval": false,
+  "personShotReviews": {},
+  "scores": {
+    "storytelling": null,
+    "semantic_visual_match": null,
+    "audio_and_sync": null,
+    "pacing_and_editing": null,
+    "technical": null,
+    "facts_and_rights": null
+  },
+  "issues": [
+    {
+      "severity": "BLOCKER",
+      "timecodeSec": 0,
+      "description": "The MP4 contains only a video stream. The narration WAV is missing and all ten cue onsets still use illustrative timing.",
+      "evidence": "reports/qa-evidence/v3/metadata.json and reports/qa-evidence/v3/audio_diagnostics.log. Independent FFprobe and FFmpeg stream checks confirmed the absence of audio.",
+      "recommendedFix": "Record the approved script into public/narration/hook.wav, generate and verify a local alignment, then render a fresh numbered MP4."
+    },
+    {
+      "severity": "P2",
+      "timecodeSec": 4.733,
+      "description": "The date 2008 next to the failed-attempt count could imply all three failures happened that year.",
+      "evidence": "reports/qa-evidence/v3/contact_sheet.jpg and the sampled frame at 4.733s.",
+      "recommendedFix": "Review the time wording when recording the narration and retain the intended cutoff."
+    },
+    {
+      "severity": "P2",
+      "timecodeSec": 23.733,
+      "description": "The final card names SpaceX while the script uses a plural pronoun after mentioning both SpaceX and Tesla.",
+      "evidence": "reports/qa-evidence/v3/contact_sheet.jpg and the closing segment of data/demo/script.json.",
+      "recommendedFix": "Review the association between the narrated closing question and the SpaceX-specific final card before recording."
+    }
+  ],
+  "unverified": [
+    "Narration and speech-to-cue timing against the spoken recording",
+    "Audio quality and pacing with actual narration",
+    "Production media rights beyond demo-only placeholders",
+    "Human publication approval"
+  ],
+  "notes": "Three independent reviewers inspected the rendered MP4 or its extracted frame and stream evidence. The visual reviewer inspected all 59 samples, including full-resolution onset, midpoint and last-visible frames for four pointers and one highlight. All ten cues appeared on their configured illustrative frames. FFprobe measured 1920×1080, 30 fps and 750 frames. Overall scores remain unassigned pending narrated evidence.",
+  "publicationStatus": "PENDING_HUMAN_APPROVAL",
+  "factualVerificationSources": [
+    "https://www.nasa.gov/wp-content/uploads/2023/09/sp-2014-617-1.pdf",
+    "https://ir.tesla.com/_flysystem/s3/sec/000119312510188792/d10q-gen_0.pdf#page=87",
+    "https://www.nasa.gov/history/10-years-ago-the-first-operational-cygnus-cargo-mission-to-the-space-station/",
+    "https://www.nasa.gov/news-release/first-contracted-spacex-resupply-mission-launches-with-nasa-cargo-to-space-station-2/"
+  ]
+}

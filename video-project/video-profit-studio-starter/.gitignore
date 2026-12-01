@@ -1,0 +1,114 @@
+
+# ============================================
+# VIDEO PROFIT STUDIO
+# Git Ignore Configuration
+# ============================================
+
+# Node.js
+node_modules/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+.secrets/
+credentials.json
+secrets.json
+
+# Build output
+dist/
+build/
+.next/
+coverage/
+*.tsbuildinfo
+.remotion/
+.cache/
+
+# Rendered videos
+output/
+outputs/
+exports/
+renders/
+
+# Temporary processing files
+tmp/
+temp/
+*.tmp
+*.log
+
+# Review evidence
+reports/qa-evidence/
+reports/**/qa-evidence/
+reports/**/frames/
+reports/**/contact-sheets/
+reports/**/audio-extracts/
+reports/**/review-work-order-*.md
+
+# Downloaded / user-provided media
+public/clips/
+public/images/
+public/narration/
+public/music/
+public/sfx/
+
+# Local AI models
+models/
+checkpoints/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+
+# Local project media and intermediate files
+assets/clips/
+assets/footage/
+assets/narration/
+assets/music/
+assets/sfx/
+assets/images/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Codex runtime/cache
+.codex/cache/
+.codex/logs/
+.codex/sessions/
+
+# ============================================
+# KEEP TRACKED:
+# AGENTS.md
+# .codex/config.toml (after security review)
+# .codex/agents/*.toml
+# schemas/
+# src/
+# tools/
+# data/demo/
+# qa-policy.json
+# README.md
+# package.json
+# package-lock.json
+# requirements.txt
+# ============================================

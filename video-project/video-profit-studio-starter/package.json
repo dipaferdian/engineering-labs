@@ -1,0 +1,27 @@
+{
+  "name": "video-profit-studio-starter",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "compositions": "remotion compositions src/index.jsx",
+    "render": "node tools/render-hook.mjs",
+    "test": "node src/timeline.test.js",
+    "video:create": "node .video-profit-cli/bin/video-profit.mjs create",
+    "video:render": "node .video-profit-cli/bin/video-profit.mjs render",
+    "video:review": "node .video-profit-cli/bin/video-profit.mjs review",
+    "video:fix": "node .video-profit-cli/bin/video-profit.mjs fix",
+    "video:improve": "node .video-profit-cli/bin/video-profit.mjs improve",
+    "video:status": "node .video-profit-cli/bin/video-profit.mjs status"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "@remotion/media": "4.0.534",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.534"
+  }
+}

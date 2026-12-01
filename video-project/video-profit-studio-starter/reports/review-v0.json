@@ -1,0 +1,77 @@
+{
+  "revision": 0,
+  "videoFile": "output/hook-v0.mp4",
+  "actualMp4Reviewed": true,
+  "visualEvidenceInspected": true,
+  "narrationRecorded": false,
+  "wordTimingVerified": false,
+  "noOffTargetPointers": false,
+  "factualClaimsVerified": true,
+  "mediaRightsReviewed": false,
+  "noBlockingAudioOrVisualDefects": false,
+  "humanApproval": false,
+  "scores": {
+    "storytelling": 76,
+    "semantic_visual_match": 72,
+    "audio_and_sync": null,
+    "pacing_and_editing": 76,
+    "technical": 100,
+    "facts_and_rights": null
+  },
+  "issues": [
+    {
+      "severity": "BLOCKER",
+      "timecodeSec": 0,
+      "description": "The 25-second MP4 is silent. There is no narration or audio stream to listen to and no verified spoken word alignment.",
+      "evidence": "reports/qa-evidence/v0/audio_diagnostics.log and metadata.json; independently confirmed with FFprobe and FFmpeg stream selection.",
+      "recommendedFix": "Provide the English narration recording and update all words and cues from verified alignment. Listen to the narrated revision and check speech-to-cue timing."
+    },
+    {
+      "severity": "P1",
+      "timecodeSec": 1.8,
+      "description": "The SpaceX pointer ends in the dark C counter, the Tesla pointer between L and A, and the NASA pointer in the dark notch of S. The issue persists through each sampled cue.",
+      "evidence": "reports/qa-evidence/v0/cue_samples.json: cue-spacex at 1.800/2.900/3.967s, cue-tesla at 5.567/6.700/7.833s, cue-nasa at 17.233/18.267/19.300s.",
+      "recommendedFix": "Author visible glyph-stroke target boxes and verify decoded start, middle and end samples after camera transforms."
+    },
+    {
+      "severity": "P1",
+      "timecodeSec": 19.167,
+      "description": "The contract chip appears, but the projected highlight is absent. The SVG rectangle receives w/h instead of width/height.",
+      "evidence": "reports/qa-evidence/v0/cue_samples.json and cue-contract frames 575, 599, 622.",
+      "recommendedFix": "Set SVG width and height explicitly from the projected box."
+    },
+    {
+      "severity": "P2",
+      "timecodeSec": 0,
+      "description": "The opening illustration renders SPACE while the callout reads SPACEX.",
+      "evidence": "reports/qa-evidence/v0/contact_sheet.jpg and cue_frames/f008_2.900s.png.",
+      "recommendedFix": "Use an SVG tspan for the X in the opening asset."
+    },
+    {
+      "severity": "P2",
+      "timecodeSec": 11.2,
+      "description": "The Falcon leader crosses the large heading. The NASA chip crowds the illustration notice at 18.267s.",
+      "evidence": "reports/qa-evidence/v0/cue_samples.json, frames 336 and 548.",
+      "recommendedFix": "Reposition both chips while preserving their onsets and keeping the Falcon endpoint on the rocket stroke."
+    },
+    {
+      "severity": "P2",
+      "timecodeSec": 13.467,
+      "description": "The silent narrative holds after the orbit caption. The contract amount is already visible at 16.500s and the schematic omits the SpaceX recipient. The closing question appears twice at 23.467s, and the plural wording can imply a shared resolution for Tesla and SpaceX.",
+      "evidence": "reports/qa-evidence/v0/contact_sheet.jpg; cue_frames/f041_16.500s.png and f059_23.467s.png; video_diagnostics.log.",
+      "recommendedFix": "Review the hold, reveal timing and closing wording against the recorded script. Make the SpaceX contract recipient explicit and retain Tesla as a separate thread."
+    }
+  ],
+  "unverified": [
+    "English narration, spoken cadence, intelligibility, audio levels and word-to-cue alignment",
+    "Publication rights beyond the original schematic assets' local demo approval",
+    "Human publication approval"
+  ],
+  "notes": "Three read-only reviewers independently inspected the actual render or its FFmpeg evidence. The visual reviewer sampled all 63 frames and observed all ten illustrative cue onsets (30, 54, 127, 167, 302, 358, 468, 517, 575, 674) and cue ends. The technical score covers verified H.264, 1920×1080, 30 fps, 750 frames and 25 seconds. The story reviewer verified all five authored facts and calculated 86 calendar days. The supplied NASA Falcon 9 data sheet did not load; the NASA resupply release independently supports the award amount. Publication status is PENDING_HUMAN_APPROVAL. The full QA gate remains blocked. One local silent-preview repair is performed under the explicit Phase 3 request.",
+  "factVerificationSources": [
+    "https://www.nasa.gov/wp-content/uploads/2023/09/sp-2014-617-1.pdf#page=59",
+    "https://www.nasa.gov/history/10-years-ago-the-first-operational-cygnus-cargo-mission-to-the-space-station/",
+    "https://www.nasa.gov/news-release/first-contracted-spacex-resupply-mission-launches-with-nasa-cargo-to-space-station-2/",
+    "https://ir.tesla.com/_flysystem/s3/sec/000119312510188792/d10q-gen_0.pdf#page=87"
+  ]
+}

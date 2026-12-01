@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "elon-2008-annotated-hook",
+  "durationSec": 25,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "shots": [
+    {
+      "id": "shot-spacex",
+      "startSec": 0,
+      "endSec": 5.35,
+      "assetPath": "placeholders/01-space.svg",
+      "assetKind": "image",
+      "cameraMove": "slow-zoom-in",
+      "description": "Illustrative SpaceX launch graphic showing the company name and three failures",
+      "visibleObjects": [
+        {
+          "id": "spacex-title",
+          "name": "SpaceX heading, C stroke",
+          "bbox": {
+            "x": 0.34135,
+            "y": 0.41963,
+            "w": 0.01,
+            "h": 0.02
+          }
+        }
+      ],
+      "assetLicense": {
+        "type": "original-placeholder",
+        "permission": "approved-for-demo",
+        "description": "Locally generated generic SVG illustration; not archival footage, an actual company logo, or a likeness of a real person. Replace before professional release."
+      }
+    },
+    {
+      "id": "shot-tesla",
+      "startSec": 5.35,
+      "endSec": 9.15,
+      "assetPath": "placeholders/02-tesla.svg",
+      "assetKind": "image",
+      "cameraMove": "slow-zoom-in",
+      "description": "Original schematic of an electric car with a TESLA text label (not Tesla brand imagery)",
+      "visibleObjects": [
+        {
+          "id": "tesla-title",
+          "name": "Tesla heading, L stroke",
+          "bbox": {
+            "x": 0.28354,
+            "y": 0.32796,
+            "w": 0.01,
+            "h": 0.02
+          }
+        }
+      ],
+      "assetLicense": {
+        "type": "original-placeholder",
+        "permission": "approved-for-demo",
+        "description": "Locally generated generic SVG illustration; not archival footage, an actual company logo, or a likeness of a real person. Replace before professional release."
+      }
+    },
+    {
+      "id": "shot-falcon",
+      "startSec": 9.15,
+      "endSec": 15.35,
+      "assetPath": "placeholders/03-falcon.svg",
+      "assetKind": "image",
+      "cameraMove": "slow-zoom-in",
+      "description": "Abstract rocket silhouette for Falcon 1 fourth attempt; no fabricated 2008 launch footage",
+      "visibleObjects": [
+        {
+          "id": "falcon-rocket",
+          "name": "Rocket graphic, left hull stroke",
+          "bbox": {
+            "x": 0.62417,
+            "y": 0.45019,
+            "w": 0.01,
+            "h": 0.02
+          }
+        }
+      ],
+      "assetLicense": {
+        "type": "original-placeholder",
+        "permission": "approved-for-demo",
+        "description": "Locally generated generic SVG illustration; not archival footage, an actual company logo, or a likeness of a real person. Replace before professional release."
+      }
+    },
+    {
+      "id": "shot-nasa",
+      "startSec": 15.35,
+      "endSec": 22.2,
+      "assetPath": "placeholders/04-nasa.svg",
+      "assetKind": "image",
+      "cameraMove": "slow-zoom-in",
+      "description": "Original editorial diagram of a contract, agency and company name",
+      "visibleObjects": [
+        {
+          "id": "nasa-title",
+          "name": "NASA heading, S stroke",
+          "bbox": {
+            "x": 0.30698,
+            "y": 0.30481,
+            "w": 0.01,
+            "h": 0.02
+          }
+        },
+        {
+          "id": "contract-card",
+          "name": "Contract amount panel",
+          "bbox": {
+            "x": 0.479167,
+            "y": 0.333333,
+            "w": 0.359375,
+            "h": 0.305556
+          }
+        }
+      ],
+      "assetLicense": {
+        "type": "original-placeholder",
+        "permission": "approved-for-demo",
+        "description": "Locally generated generic SVG illustration; not archival footage, an actual company logo, or a likeness of a real person. Replace before professional release."
+      }
+    },
+    {
+      "id": "shot-question",
+      "startSec": 22.2,
+      "endSec": 25.0,
+      "assetPath": "placeholders/05-question.svg",
+      "assetKind": "image",
+      "cameraMove": "slow-zoom-in",
+      "description": "Question ending card",
+      "visibleObjects": [],
+      "assetLicense": {
+        "type": "original-placeholder",
+        "permission": "approved-for-demo",
+        "description": "Locally generated generic SVG illustration; not archival footage, an actual company logo, or a likeness of a real person. Replace before professional release."
+      }
+    }
+  ]
+}

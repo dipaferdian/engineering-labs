@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "nokia",
+  "title": "The Rise and Fall of Nokia",
+  "language": "en",
+  "durationSec": 60,
+  "narrationText": "In Finland in nineteen ninety-one, the first commercial GSM call went through a Nokia network on a Nokia phone. Seven years later, Nokia was the world's largest mobile phone maker. By two thousand seven, it was shipping nearly four in every ten mobile devices worldwide, by its own estimate. Then the contest moved inside the phone. When Apple opened its App Store, customers downloaded over ten million apps in a single weekend. Nokia chose Microsoft's Windows Phone for its Lumia smartphones. Now it needed developers to write the apps that would give people a reason to buy one. In April twenty fourteen, Microsoft bought most of Nokia's devices and services business. Nokia kept building the networks that carried the calls.",
+  "segments": [
+    {
+      "id": "seg-signal",
+      "text": "In Finland in nineteen ninety-one, the first commercial GSM call went through a Nokia network on a Nokia phone.",
+      "intent": "context",
+      "entityMentions": [
+        {"entityId": "gsm-call", "phrase": "first commercial GSM call", "kind": "event"},
+        {"entityId": "nokia", "phrase": "Nokia", "kind": "company"}
+      ],
+      "claimIds": ["claim-first-call"]
+    },
+    {
+      "id": "seg-scale",
+      "text": "Seven years later, Nokia was the world's largest mobile phone maker. By two thousand seven, it was shipping nearly four in every ten mobile devices worldwide, by its own estimate.",
+      "intent": "escalation",
+      "entityMentions": [
+        {"entityId": "nokia", "phrase": "Nokia", "kind": "company"},
+        {"entityId": "market-share", "phrase": "nearly four in every ten", "kind": "number"}
+      ],
+      "claimIds": ["claim-leadership", "claim-device-share"]
+    },
+    {
+      "id": "seg-apps",
+      "text": "Then the contest moved inside the phone. When Apple opened its App Store, customers downloaded over ten million apps in a single weekend.",
+      "intent": "reversal",
+      "entityMentions": [
+        {"entityId": "apple", "phrase": "Apple", "kind": "company"},
+        {"entityId": "app-store", "phrase": "App Store", "kind": "concept"},
+        {"entityId": "downloads", "phrase": "over ten million", "kind": "number"}
+      ],
+      "claimIds": ["claim-platform-shift", "claim-downloads"]
+    },
+    {
+      "id": "seg-lumia",
+      "text": "Nokia chose Microsoft's Windows Phone for its Lumia smartphones. Now it needed developers to write the apps that would give people a reason to buy one.",
+      "intent": "escalation",
+      "entityMentions": [
+        {"entityId": "microsoft", "phrase": "Microsoft's", "kind": "company"},
+        {"entityId": "windows-phone", "phrase": "Windows Phone", "kind": "concept"},
+        {"entityId": "lumia", "phrase": "Lumia", "kind": "concept"}
+      ],
+      "claimIds": ["claim-lumia", "claim-platform-shift"]
+    },
+    {
+      "id": "seg-sale",
+      "text": "In April twenty fourteen, Microsoft bought most of Nokia's devices and services business. Nokia kept building the networks that carried the calls.",
+      "intent": "reveal",
+      "entityMentions": [
+        {"entityId": "microsoft", "phrase": "Microsoft", "kind": "company"},
+        {"entityId": "nokia", "phrase": "Nokia", "kind": "company"},
+        {"entityId": "networks", "phrase": "networks", "kind": "concept"}
+      ],
+      "claimIds": ["claim-sale", "claim-networks"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-gsm",
+      "title": "Nokia Corporation, July 1, 2021 — Thirty years on from the call that transformed how we communicate",
+      "url": "https://www.nokia.com/blog/thirty-years-on-from-the-call-that-transformed-how-we-communicate/",
+      "sourceType": "primary"
+    },
+    {
+      "id": "src-history",
+      "title": "Nokia in 2024, printed p. 19 — Our history, milestones for 1991 and 1998",
+      "url": "https://www.nokia.com/system/files/2025-04/nokia-annual-report-2024_1.pdf#page=20",
+      "sourceType": "primary"
+    },
+    {
+      "id": "src-volume",
+      "title": "Nokia Q4 and full-year 2007 results, January 24, 2008 — 2007 mobile device volume and share",
+      "url": "https://nokia.gcs-web.com/static-files/9a47097e-42ba-4c1c-806d-4564c8f70d8b",
+      "sourceType": "primary"
+    },
+    {
+      "id": "src-app-store",
+      "title": "Apple, July 14, 2008 — iPhone App Store Downloads Top 10 Million in First Weekend",
+      "url": "https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/",
+      "sourceType": "primary"
+    },
+    {
+      "id": "src-partnership",
+      "title": "Nokia Form 6-K, February 11, 2011 — Microsoft partnership strategy and developer adoption risks",
+      "url": "https://www.sec.gov/Archives/edgar/data/924613/000110465911006542/a11-5782_16k.htm",
+      "sourceType": "primary"
+    },
+    {
+      "id": "src-lumia",
+      "title": "Nokia 2011 Form 20-F — first Lumia 800 and 710 launch and Windows Phone platform",
+      "url": "https://www.nokia.com/system/files/files/form20-f-11-pdf.pdf",
+      "sourceType": "primary"
+    },
+    {
+      "id": "src-sale",
+      "title": "Nokia 2013 Form 20-F, filed after closing — Sale of the D&S Business and Strategy",
+      "url": "https://www.sec.gov/Archives/edgar/data/924613/000119312514169071/d682897d20f.htm",
+      "sourceType": "primary"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-first-call",
+      "text": "Finland's Radiolinja operated the Nokia-built network used for the first commercial GSM call, made with a Nokia handset on July 1, 1991.",
+      "sourceIds": ["src-gsm", "src-history"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-leadership",
+      "text": "Nokia became the largest mobile phone manufacturer worldwide in 1998.",
+      "sourceIds": ["src-history"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-device-share",
+      "text": "Nokia reported shipping 437 million mobile devices in 2007. It estimated that its full-year worldwide volume share was 38 percent.",
+      "sourceIds": ["src-volume"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-downloads",
+      "text": "Apple reported more than ten million App Store downloads to iPhone and iPod touch users over the opening weekend in July 2008.",
+      "sourceIds": ["src-app-store"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-platform-shift",
+      "text": "Nokia's strategy emphasized apps and third-party developers. Nokia identified developer preference as a risk to its competitiveness. The line about the contest moving inside the phone interprets that change.",
+      "sourceIds": ["src-partnership", "src-app-store"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-lumia",
+      "text": "In 2011, Nokia adopted Windows Phone as its main smartphone platform. Its first Lumia products using that platform launched in October.",
+      "sourceIds": ["src-lumia", "src-partnership"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-sale",
+      "text": "On April 25, 2014, Nokia completed the sale to Microsoft of substantially all of its Devices & Services business.",
+      "sourceIds": ["src-sale"],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "claim-networks",
+      "text": "After the transaction, Nokia continued operating Networks, HERE and Technologies. Its Networks business supplied equipment and services to telecommunications operators.",
+      "sourceIds": ["src-sale"],
+      "verificationStatus": "verified"
+    }
+  ],
+  "editorialNotes": "Original narration draft for editorial approval. The opening and closing use the network to connect the handset story to the company that continued. Attribute the 2007 full-year share estimate to Nokia. Credit the 2008 figure to Apple and count downloads across iPhone and iPod touch. The platform competition line is editorial interpretation. The sale closed in 2014 after its 2013 announcement. The original call predates the Nokia 1011 and 3310. Label later object photographs with their own dates when used as historical context. Final approval remains with the user."
+}

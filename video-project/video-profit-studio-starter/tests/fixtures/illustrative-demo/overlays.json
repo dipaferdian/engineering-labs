@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "elon-2008-annotated-hook",
+  "fps": 30,
+  "timingToleranceFrames": 1,
+  "cues": [
+    {
+      "id": "cue-elon",
+      "shotId": "shot-spacex",
+      "segmentId": "seg-crisis",
+      "triggerPhrase": "Elon Musk's",
+      "startSec": 1.013,
+      "endSec": 2.163,
+      "type": "kinetic-text",
+      "text": "ELON MUSK",
+      "targetObjectId": null,
+      "labelPosition": {
+        "x": 0.15,
+        "y": 0.78
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "business-doc"
+    },
+    {
+      "id": "cue-spacex",
+      "shotId": "shot-spacex",
+      "segmentId": "seg-crisis",
+      "triggerPhrase": "SpaceX",
+      "startSec": 1.808,
+      "endSec": 4.008,
+      "type": "callout",
+      "text": "SPACEX",
+      "targetObjectId": "spacex-title",
+      "labelPosition": {
+        "x": 0.16,
+        "y": 0.18
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "clean-doc"
+    },
+    {
+      "id": "cue-three",
+      "shotId": "shot-spacex",
+      "segmentId": "seg-crisis",
+      "triggerPhrase": "three",
+      "startSec": 4.241,
+      "endSec": 5.241,
+      "type": "counter",
+      "text": "3 FAILED ATTEMPTS",
+      "targetObjectId": null,
+      "labelPosition": {
+        "x": 0.6,
+        "y": 0.68
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "dramatic-tech"
+    },
+    {
+      "id": "cue-tesla",
+      "shotId": "shot-tesla",
+      "segmentId": "seg-tesla",
+      "triggerPhrase": "Tesla",
+      "startSec": 5.55,
+      "endSec": 7.85,
+      "type": "callout",
+      "text": "TESLA",
+      "targetObjectId": "tesla-title",
+      "labelPosition": {
+        "x": 0.58,
+        "y": 0.16
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "business-doc"
+    },
+    {
+      "id": "cue-falcon",
+      "shotId": "shot-falcon",
+      "segmentId": "seg-orbit",
+      "triggerPhrase": "Falcon 1",
+      "startSec": 10.061,
+      "endSec": 12.361,
+      "type": "callout",
+      "text": "FALCON 1",
+      "targetObjectId": "falcon-rocket",
+      "labelPosition": {
+        "x": 0.475,
+        "y": 0.24
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "dramatic-tech"
+    },
+    {
+      "id": "cue-orbit",
+      "shotId": "shot-falcon",
+      "segmentId": "seg-orbit",
+      "triggerPhrase": "orbit",
+      "startSec": 11.923,
+      "endSec": 15.2,
+      "type": "kinetic-text",
+      "text": "ORBIT REACHED",
+      "targetObjectId": null,
+      "labelPosition": {
+        "x": 0.1,
+        "y": 0.77
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "dramatic-tech"
+    },
+    {
+      "id": "cue-86",
+      "shotId": "shot-nasa",
+      "segmentId": "seg-nasa",
+      "triggerPhrase": "Eighty-six",
+      "startSec": 15.6,
+      "endSec": 17.4,
+      "type": "kinetic-text",
+      "text": "86 DAYS LATER",
+      "targetObjectId": null,
+      "labelPosition": {
+        "x": 0.1,
+        "y": 0.8
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "dramatic-tech"
+    },
+    {
+      "id": "cue-nasa",
+      "shotId": "shot-nasa",
+      "segmentId": "seg-nasa",
+      "triggerPhrase": "NASA",
+      "startSec": 17.236,
+      "endSec": 19.336,
+      "type": "callout",
+      "text": "NASA",
+      "targetObjectId": "nasa-title",
+      "labelPosition": {
+        "x": 0.13,
+        "y": 0.135
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "clean-doc"
+    },
+    {
+      "id": "cue-contract",
+      "shotId": "shot-nasa",
+      "segmentId": "seg-nasa",
+      "triggerPhrase": "1.6 billion",
+      "startSec": 19.152,
+      "endSec": 22.2,
+      "type": "highlight",
+      "text": "US$1.6B",
+      "targetObjectId": "contract-card",
+      "labelPosition": {
+        "x": 0.53,
+        "y": 0.43
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "fade",
+        "durationFrames": 6
+      },
+      "style": "business-doc"
+    },
+    {
+      "id": "cue-question",
+      "shotId": "shot-question",
+      "segmentId": "seg-question",
+      "triggerPhrase": "How",
+      "startSec": 22.45,
+      "endSec": 25,
+      "type": "kinetic-text",
+      "text": "HOW DID SPACEX SURVIVE?",
+      "targetObjectId": null,
+      "labelPosition": {
+        "x": 0.125,
+        "y": 0.43
+      },
+      "animationIn": {
+        "type": "fade-up",
+        "durationFrames": 7
+      },
+      "animationOut": {
+        "type": "none",
+        "durationFrames": 0
+      },
+      "style": "dramatic-tech"
+    }
+  ]
+}

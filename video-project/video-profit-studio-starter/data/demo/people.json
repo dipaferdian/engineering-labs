@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "elon-2008-annotated-hook",
+  "people": [
+    {
+      "id": "person-elon-musk",
+      "name": "Elon Musk",
+      "preferredLabel": "ELON MUSK",
+      "roles": [
+        {
+          "title": "SpaceX founder",
+          "organization": "SpaceX",
+          "dateRangeNote": "Verify role/title for the exact interview date before publication."
+        }
+      ],
+      "tags": [
+        "SpaceX",
+        "Tesla",
+        "2008"
+      ],
+      "verificationStatus": "needs-review",
+      "researchNotes": "Demonstration only. Person metadata is not a substitute for primary-source verification."
+    }
+  ]
+}
