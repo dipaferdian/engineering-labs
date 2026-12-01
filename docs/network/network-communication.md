@@ -365,34 +365,6 @@ Kamu mengetik `https://example.com/products`.
 
 ---
 
-## 10. Relevansi mental model untuk Web Bug Bounty
-
-```text
-Network foundation
-   │
-   ├── Hostname / DNS → mengenali target dan relasi nama-layanan
-   ├── IP / TCP       → memahami reachability, port, dan koneksi
-   └── TLS            → memahami batas perlindungan HTTPS
-                             │
-                             ▼
-HTTP Request / Response
-                             │
-                             ▼
-Web Application Behavior
-                             │
-                 ┌───────────┴───────────┐
-                 ▼                       ▼
-           Authentication          Authorization
-                 │                       │
-                 └───────────┬───────────┘
-                             ▼
-                  Application Security
-```
-
-Untuk memulai Web Bug Bounty, cukup pahami peran dan hubungan hostname, DNS, IP, TCP, serta TLS. Pendalaman berikutnya paling banyak bernilai pada **HTTP, cookies, sessions, authentication, authorization, dan logika aplikasi**.
-
----
-
 ## Kesimpulan
 
 **Hostname memberikan nama, DNS membantu menemukan alamat, IP memungkinkan paket diarahkan, TCP menyediakan transport andal, TLS mengamankan komunikasi, dan HTTP membawa makna permintaan serta jawaban aplikasi.**

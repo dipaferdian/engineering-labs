@@ -1,6 +1,6 @@
 # TCP Connection — Konsep, Mental Model, dan Praktik Ubuntu
 
-> Catatan belajar networking sebagai fondasi **Web Bug Bounty**. Fokus pada fungsi setiap komponen, hubungan TCP dengan DNS/IP/TLS/HTTP, dan cara mengamati TCP menggunakan Ubuntu.
+> Catatan belajar networking yang berfokus pada fungsi setiap komponen, hubungan TCP dengan DNS/IP/TLS/HTTP, dan cara mengamati TCP menggunakan Ubuntu.
 >
 > **Privasi:** Seluruh IP, hostname, dan port pada contoh adalah ilustrasi. `192.0.2.10` berasal dari blok alamat dokumentasi; `192.168.8.100` hanya contoh private IP laptop. Tidak ada nama Wi-Fi, perusahaan, atau konfigurasi pribadi di catatan ini.
 
@@ -21,9 +21,8 @@
 13. [Praktik Ubuntu: amati TCP secara lokal](#13-praktik-ubuntu-amati-tcp-secara-lokal)
 14. [Perintah untuk investigasi TCP](#14-perintah-untuk-investigasi-tcp)
 15. [TCP vs UDP dan pengecualian HTTP/3](#15-tcp-vs-udp-dan-pengecualian-http3)
-16. [Relevansi terhadap Web Bug Bounty](#16-relevansi-terhadap-web-bug-bounty)
-17. [Kesalahan konsep yang sering terjadi](#17-kesalahan-konsep-yang-sering-terjadi)
-18. [Ringkasan dan latihan pemahaman](#18-ringkasan-dan-latihan-pemahaman)
+16. [Kesalahan konsep yang sering terjadi](#16-kesalahan-konsep-yang-sering-terjadi)
+17. [Ringkasan dan latihan pemahaman](#17-ringkasan-dan-latihan-pemahaman)
 
 ---
 
@@ -204,7 +203,7 @@ Istilah dasarnya:
 | Sequence number | Membantu menandai posisi byte dalam stream TCP |
 | Acknowledgment number | Menunjukkan byte berikutnya yang diharapkan diterima |
 
-Untuk Web Bug Bounty, cukup pahami hubungan tersebut; belum perlu menghitung sequence number secara manual.
+Pada tahap awal, cukup pahami hubungan tersebut; belum perlu menghitung sequence number secara manual.
 
 ## 8. Apa yang dilakukan TCP setelah connected?
 
@@ -470,27 +469,7 @@ DNS → IP → UDP/QUIC (integrates TLS 1.3) → HTTP/3
 
 Jadi pernyataan "semua HTTPS memakai TCP" **tidak tepat**. TCP tetap fondasi penting karena HTTP/1.1 dan HTTP/2 sering menggunakannya.
 
-## 16. Relevansi terhadap Web Bug Bounty
-
-TCP membantu memahami beberapa istilah saat melakukan investigasi pada sistem **yang termasuk ruang lingkup pengujian yang diizinkan**:
-
-- **Open vs closed port:** apakah ada endpoint transport yang menerima koneksi.
-- **Timeout vs connection refused:** membedakan kemungkinan masalah jaringan, firewall, dan service.
-- **Reverse proxy / load balancer:** client TCP connection dapat berakhir pada proxy, kemudian proxy membuat koneksi lain menuju backend.
-- **IP, port, dan virtual hosting:** beberapa domain/aplikasi bisa dilayani melalui IP/port yang sama; penentuan aplikasi dapat melibatkan SNI pada TLS dan `Host` pada HTTP.
-- **TLS vs HTTP vulnerability:** masalah sertifikat/TLS berbeda dari bug autentikasi, otorisasi, cookie, atau input pada aplikasi web.
-
-Untuk Web Bug Bounty, pahami TCP sampai bisa menjawab:
-
-1. Apa perbedaan IP dan port?
-2. Mengapa butuh three-way handshake?
-3. Apa arti `LISTEN`, `ESTABLISHED`, `refused`, dan `timeout`?
-4. Mengapa banyak client dapat membuka website yang sama?
-5. Di mana TCP berakhir dan TLS/HTTP dimulai?
-
-Belum perlu membedah semua TCP flags, checksum, congestion algorithms, atau packet crafting secara mendalam.
-
-## 17. Kesalahan konsep yang sering terjadi
+## 16. Kesalahan konsep yang sering terjadi
 
 | Kesalahpahaman | Koreksi |
 |---|---|
@@ -503,7 +482,7 @@ Belum perlu membedah semua TCP flags, checksum, congestion algorithms, atau pack
 | "HTTPS selalu TCP." | HTTP/3 memakai QUIC di atas UDP. |
 | "TCP sama dengan TLS." | TCP = transport; TLS = keamanan komunikasi. |
 
-## 18. Ringkasan dan latihan pemahaman
+## 17. Ringkasan dan latihan pemahaman
 
 ### Satu diagram yang perlu diingat
 
@@ -554,4 +533,4 @@ TCP server endpoint: destination IP + port 443
 
 ---
 
-**Kelanjutan roadmap:** `TCP Connection` → `TLS Handshake` → `HTTP Request` → `HTTP Response` → `Authentication / Authorization / Sessions` → `Web Security Testing`.
+**Kelanjutan roadmap:** `TCP Connection` → `TLS Handshake` → `HTTP Request` → `HTTP Response` → `Web Server` → `Virtual Host` → `Reverse Proxy` → `Load Balancer`.

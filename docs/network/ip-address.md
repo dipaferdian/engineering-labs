@@ -1,7 +1,5 @@
 # IP Address — Konsep, Mental Model, dan Praktik Ubuntu
 
-> Catatan belajar networking untuk fondasi **Web Bug Bounty**. Fokus pada *mengapa suatu komponen dibutuhkan*, hubungan antar-komponen, dan cara memverifikasinya di Ubuntu.
->
 > **Contoh ilustratif (bukan konfigurasi pribadi):** Wi-Fi `Example-WiFi`, interface `wlp0s20f3`, IPv4 `192.168.8.100/22`, subnet `192.168.8.0/22`, default gateway `192.168.8.1`. Nama Wi-Fi dan alamat di contoh ini digunakan untuk pembelajaran; sesuaikan perintah dengan jaringanmu sendiri.
 
 ## Daftar isi
@@ -20,7 +18,7 @@
 12. [MAC address dan ARP: gambaran awal](#12-mac-address-dan-arp-gambaran-awal)
 13. [Praktik Ubuntu](#13-praktik-ubuntu)
 14. [Kesalahan konsep yang sering terjadi](#14-kesalahan-konsep-yang-sering-terjadi)
-15. [Ringkasan untuk Web Bug Bounty](#15-ringkasan-untuk-web-bug-bounty)
+15. [Ringkasan Konsep IP Address](#15-ringkasan-konsep-ip-address)
 
 ---
 
@@ -42,7 +40,7 @@ HTTP Request
 HTTP Response
 ```
 
-DNS menjawab *"nama domain itu mengarah ke alamat apa?"*; IP addressing dan routing membantu mengirimkan paket menuju alamat tersebut. Mengetahui IP tujuan **tidak berarti** koneksi TCP sudah terbentuk.
+DNS menjawab _"nama domain itu mengarah ke alamat apa?"_; IP addressing dan routing membantu mengirimkan paket menuju alamat tersebut. Mengetahui IP tujuan **tidak berarti** koneksi TCP sudah terbentuk.
 
 ```text
 Browser wants example.com
@@ -93,21 +91,21 @@ Ubuntu Laptop
 
 **Peran istilah:**
 
-| Istilah | Arti / fungsi |
-|---|---|
-| Network interface | Jalur/objek OS untuk berkomunikasi melalui suatu network |
-| `wlp0s20f3` | Nama interface Wi-Fi pada laptop |
-| Wi-Fi | Teknologi link wireless untuk mengirim frame |
-| Access Point (AP) | Menghubungkan perangkat Wi-Fi dengan jaringan lokal |
-| LAN | Jaringan lokal tempat perangkat dapat berkomunikasi sesuai konfigurasi |
-| Router | Meneruskan paket IP **antarjaringan** |
-| IP Address | Alamat logis yang dikonfigurasi pada interface |
+| Istilah           | Arti / fungsi                                                          |
+| ----------------- | ---------------------------------------------------------------------- |
+| Network interface | Jalur/objek OS untuk berkomunikasi melalui suatu network               |
+| `wlp0s20f3`       | Nama interface Wi-Fi pada laptop                                       |
+| Wi-Fi             | Teknologi link wireless untuk mengirim frame                           |
+| Access Point (AP) | Menghubungkan perangkat Wi-Fi dengan jaringan lokal                    |
+| LAN               | Jaringan lokal tempat perangkat dapat berkomunikasi sesuai konfigurasi |
+| Router            | Meneruskan paket IP **antarjaringan**                                  |
+| IP Address        | Alamat logis yang dikonfigurasi pada interface                         |
 
-Access point dan router sering disatukan pada satu perangkat fisik ("Wi-Fi router"), tetapi **fungsi keduanya berbeda**. Berada di SSID yang sama tidak selalu menjamin perangkat dapat saling menjangkau: jaringan dapat menerapkan *client isolation*, VLAN, atau firewall.
+Access point dan router sering disatukan pada satu perangkat fisik ("Wi-Fi router"), tetapi **fungsi keduanya berbeda**. Berada di SSID yang sama tidak selalu menjamin perangkat dapat saling menjangkau: jaringan dapat menerapkan _client isolation_, VLAN, atau firewall.
 
 ## 4. IPv4, network, dan host
 
-IPv4 mempunyai **32 bit**, ditulis sebagai empat kelompok 8-bit (*octet*):
+IPv4 mempunyai **32 bit**, ditulis sebagai empat kelompok 8-bit (_octet_):
 
 ```text
 192 . 168 . 8 . 229
@@ -170,11 +168,11 @@ Network Address
 
 Perbandingan prefix:
 
-| Prefix | Subnet mask | Contoh jaringan untuk IP `192.168.8.100` |
-|---|---|---|
-| `/16` | `255.255.0.0` | `192.168.0.0/16` |
-| `/22` | `255.255.252.0` | `192.168.8.0/22` |
-| `/24` | `255.255.255.0` | `192.168.8.0/24` |
+| Prefix | Subnet mask     | Contoh jaringan untuk IP `192.168.8.100` |
+| ------ | --------------- | ---------------------------------------- |
+| `/16`  | `255.255.0.0`   | `192.168.0.0/16`                         |
+| `/22`  | `255.255.252.0` | `192.168.8.0/22`                         |
+| `/24`  | `255.255.255.0` | `192.168.8.0/24`                         |
 
 **Ingat:** tiga octet pertama **hanya otomatis menjadi bagian network ketika `/24`**, bukan pada semua subnet.
 
@@ -217,14 +215,14 @@ Alamat host yang dapat digunakan dalam subnet IPv4 `/22` tradisional berjumlah *
 
 Contoh:
 
-| Destination | Di dalam `192.168.8.0/22`? |
-|---|---|
-| `192.168.8.50` | Ya |
-| `192.168.9.50` | Ya |
-| `192.168.10.20` | Ya |
-| `192.168.11.100` | Ya |
-| `192.168.12.50` | Tidak |
-| `8.8.8.8` | Tidak |
+| Destination      | Di dalam `192.168.8.0/22`? |
+| ---------------- | -------------------------- |
+| `192.168.8.50`   | Ya                         |
+| `192.168.9.50`   | Ya                         |
+| `192.168.10.20`  | Ya                         |
+| `192.168.11.100` | Ya                         |
+| `192.168.12.50`  | Tidak                      |
+| `8.8.8.8`        | Tidak                      |
 
 **Poin kunci:** apakah sebuah destination termasuk subnet lokal ditentukan oleh **IP + prefix**, bukan sekadar apakah sebagian digit alamat terlihat mirip.
 
@@ -263,14 +261,14 @@ Choose most specific matching route
          wlp0s20f3
 ```
 
-**Default gateway** adalah perangkat berikutnya (*next hop*) untuk paket yang tidak punya route lebih spesifik. Gateway **tidak sama** dengan destination akhir.
+**Default gateway** adalah perangkat berikutnya (_next hop_) untuk paket yang tidak punya route lebih spesifik. Gateway **tidak sama** dengan destination akhir.
 
 ```text
 Destination IP: 8.8.8.8
 Next hop:        192.168.8.1
 ```
 
-OS mengutamakan *longest prefix match* (route paling spesifik), bukan hanya memeriksa "lokal atau Internet". Docker, VPN, atau jaringan lain bisa menambah route spesifik tersendiri.
+OS mengutamakan _longest prefix match_ (route paling spesifik), bukan hanya memeriksa "lokal atau Internet". Docker, VPN, atau jaringan lain bisa menambah route spesifik tersendiri.
 
 ## 8. Source IP, destination IP, dan NAT
 
@@ -304,7 +302,7 @@ After NAT (illustrative public address):
   Destination = 8.8.8.8
 ```
 
-`203.0.113.20` adalah **alamat contoh dokumentasi**, bukan public IP nyata. NAT tidak wajib terjadi pada setiap router; bisa juga ada NAT tambahan di ISP (*CGNAT*).
+`203.0.113.20` adalah **alamat contoh dokumentasi**, bukan public IP nyata. NAT tidak wajib terjadi pada setiap router; bisa juga ada NAT tambahan di ISP (_CGNAT_).
 
 ## 9. Private IP, public IP, dan loopback
 
@@ -318,7 +316,7 @@ Rentang **private IPv4** (RFC 1918):
 
 `192.168.8.100` dan alamat Docker seperti `172.17.0.1` adalah contoh alamat private IPv4. Alamat private tidak dirutekan secara global pada Internet publik.
 
-**Loopback:** `127.0.0.1` menunjukkan *komputer yang sedang dipakai*, bukan IP Wi-Fi yang dapat dipakai perangkat lain untuk menghubungi laptop.
+**Loopback:** `127.0.0.1` menunjukkan _komputer yang sedang dipakai_, bukan IP Wi-Fi yang dapat dipakai perangkat lain untuk menghubungi laptop.
 
 ```text
 Laptop:
@@ -331,11 +329,11 @@ Phone:
 
 **Wi-Fi mati vs Internet mati:**
 
-| Kondisi | Loopback `127.0.0.1` | IP Wi-Fi |
-|---|---|---|
-| Wi-Fi terhubung | Biasanya tersedia | Umumnya ada |
-| Internet/ISP mati tetapi Wi-Fi masih tersambung | Tersedia | Umumnya tetap ada |
-| Wi-Fi dimatikan | Tersedia | Sering dilepas oleh NetworkManager; tergantung konfigurasi |
+| Kondisi                                         | Loopback `127.0.0.1` | IP Wi-Fi                                                   |
+| ----------------------------------------------- | -------------------- | ---------------------------------------------------------- |
+| Wi-Fi terhubung                                 | Biasanya tersedia    | Umumnya ada                                                |
+| Internet/ISP mati tetapi Wi-Fi masih tersambung | Tersedia             | Umumnya tetap ada                                          |
+| Wi-Fi dimatikan                                 | Tersedia             | Sering dilepas oleh NetworkManager; tergantung konfigurasi |
 
 Jika Wi-Fi terhubung tetapi Internet mati, komunikasi di dalam LAN **masih mungkin** berjalan.
 
@@ -420,9 +418,9 @@ ipv4.gateway "192.168.8.1"
 ipv4.dns     "192.168.8.1,1.1.1.1,8.8.8.8"
 ```
 
-| Komponen | Pertanyaan yang dijawab |
-|---|---|
-| DNS server | "Hostname `example.com` menunjuk ke IP apa?" |
+| Komponen        | Pertanyaan yang dijawab                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| DNS server      | "Hostname `example.com` menunjuk ke IP apa?"                            |
 | Default gateway | "Ke next hop mana paket diarahkan jika tidak ada route lebih spesifik?" |
 
 Alamat `192.168.8.1` dapat dipakai sebagai **gateway dan DNS server sekaligus** jika perangkat pada alamat tersebut menyediakan kedua fungsi itu. DNS publik seperti `1.1.1.1` dan `8.8.8.8` adalah DNS resolver berbeda.
@@ -433,10 +431,10 @@ DNS di Internet sendiri perlu dijangkau memakai routing; DNS **bukan** pengganti
 
 ## 12. MAC address dan ARP: gambaran awal
 
-Bagian ini baru pengantar, bukan target hafalan untuk Web Bug Bounty.
+Bagian ini merupakan pengantar untuk memahami hubungan antara IP Address dan pengiriman frame pada jaringan lokal.
 
-- **IP Address:** alamat untuk komunikasi pada *network layer*.
-- **MAC Address:** alamat *link layer* yang digunakan pada pengiriman frame lokal (contoh `aa:bb:cc:11:22:33`).
+- **IP Address:** alamat untuk komunikasi pada _network layer_.
+- **MAC Address:** alamat _link layer_ yang digunakan pada pengiriman frame lokal (contoh `aa:bb:cc:11:22:33`).
 - **ARP:** pada IPv4, membantu mencari alamat MAC yang terkait dengan IP next hop pada link lokal.
 
 ```text
@@ -499,30 +497,30 @@ Ini adalah **output ilustratif dari routing table contoh**. Command `ip route ge
 
 ## 14. Kesalahan konsep yang sering terjadi
 
-| Salah paham | Pemahaman yang tepat |
-|---|---|
-| `wlp0s20f3` adalah IP laptop | Itu **nama interface Wi-Fi**; IP-nya terkonfigurasi pada interface tersebut |
-| `127.0.0.1` adalah IP Wi-Fi laptop | Itu **loopback**, menunjuk perangkat itu sendiri |
-| Tiga angka IP pertama selalu menentukan network | Hanya pada `/24` tertentu; **prefix** menentukan batas network |
-| `192.168.9.50` pasti beda subnet dari `192.168.8.100` | Dengan `/22`, **keduanya satu subnet** |
-| Subnet mask adalah alamat router | Subnet mask adalah **aturan bit untuk batas network/host** |
-| Gateway adalah IP tujuan akhir | Gateway biasanya **next hop** menuju jaringan lain |
-| DNS dan gateway punya fungsi sama | **DNS mencari alamat**, gateway membantu **meneruskan paket** |
-| Menggunakan Wi-Fi mengganti source IP dengan IP AP | Tidak; laptop mula-mula memakai source IP yang dipilih OS. **NAT** di perangkat lain dapat mengubahnya kemudian |
-| Static IP pasti tidak akan dipakai DHCP | Tanpa reservation/exclusion, **konflik alamat tetap mungkin terjadi** |
-| Semua alamat `172.x.x.x` adalah private | Hanya `172.16.0.0/12` (172.16.x.x sampai 172.31.x.x) yang private menurut RFC 1918 |
+| Salah paham                                           | Pemahaman yang tepat                                                                                            |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `wlp0s20f3` adalah IP laptop                          | Itu **nama interface Wi-Fi**; IP-nya terkonfigurasi pada interface tersebut                                     |
+| `127.0.0.1` adalah IP Wi-Fi laptop                    | Itu **loopback**, menunjuk perangkat itu sendiri                                                                |
+| Tiga angka IP pertama selalu menentukan network       | Hanya pada `/24` tertentu; **prefix** menentukan batas network                                                  |
+| `192.168.9.50` pasti beda subnet dari `192.168.8.100` | Dengan `/22`, **keduanya satu subnet**                                                                          |
+| Subnet mask adalah alamat router                      | Subnet mask adalah **aturan bit untuk batas network/host**                                                      |
+| Gateway adalah IP tujuan akhir                        | Gateway biasanya **next hop** menuju jaringan lain                                                              |
+| DNS dan gateway punya fungsi sama                     | **DNS mencari alamat**, gateway membantu **meneruskan paket**                                                   |
+| Menggunakan Wi-Fi mengganti source IP dengan IP AP    | Tidak; laptop mula-mula memakai source IP yang dipilih OS. **NAT** di perangkat lain dapat mengubahnya kemudian |
+| Static IP pasti tidak akan dipakai DHCP               | Tanpa reservation/exclusion, **konflik alamat tetap mungkin terjadi**                                           |
+| Semua alamat `172.x.x.x` adalah private               | Hanya `172.16.0.0/12` (172.16.x.x sampai 172.31.x.x) yang private menurut RFC 1918                              |
 
-## 15. Ringkasan untuk Web Bug Bounty
+## 15. Ringkasan Konsep IP Address
 
-Prioritas utama materi IP bagi pemula Web Bug Bounty:
+Konsep utama yang perlu dipahami setelah mempelajari IP Address:
 
 1. **IP Address:** memahami source IP dan destination IP.
 2. **Private vs public vs loopback:** membantu memahami batas akses internal dan eksternal.
-3. **CIDR/subnet:** membaca rentang IP dan *scope* yang diperbolehkan untuk diuji.
+3. **CIDR/subnet:** memahami ukuran jaringan dan rentang alamat dalam subnet.
 4. **Gateway/routing:** memahami bagaimana request dari satu network mencapai network lain.
 5. **DNS vs IP vs TCP:** tidak mencampur penerjemahan hostname, addressing, dan transport.
 
-Kamu **tidak harus menghafalkan konversi binary subnet mask atau detail frame Wi-Fi** untuk mulai belajar Web Bug Bounty. Konsep ini cukup sebagai fondasi; selanjutnya fokus pada **TCP, TLS, HTTP, authentication, authorization, dan vulnerability web**.
+Kamu **tidak harus menghafalkan konversi binary subnet mask atau detail frame Wi-Fi** pada tahap awal. Utamakan pemahaman fungsi alamat, prefix, routing, dan next hop sebelum melanjutkan ke **TCP, TLS, HTTP, dan arsitektur web**.
 
 ### Mental model utama
 

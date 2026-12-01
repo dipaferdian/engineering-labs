@@ -306,20 +306,7 @@ Lab Lokal (Opsional)
 
 Tujuannya adalah **memahami mengapa sebuah komponen dibutuhkan dan bagaimana hubungannya dengan komponen lain**, bukan sekadar menghafal perintah konfigurasi.
 
-## 5. Hubungan dengan Web Bug Bounty
-
-Memahami arsitektur ini akan membantu kamu memahami:
-
-- **Virtual Host Discovery:** hostname berbeda dapat membuka website berbeda pada IP yang sama.
-- **Host Header Handling:** bagaimana proxy dan aplikasi menggunakan hostname yang diminta client.
-- **Reverse Proxy Trust Boundary:** forwarding header mana yang boleh dipercaya oleh backend.
-- **Origin Exposure:** apa dampaknya jika origin bisa diakses tanpa melalui lapisan edge yang seharusnya.
-- **Caching Behavior:** mengapa response dapat berasal dari lapisan berbeda atau bergantung pada *cache key*.
-- **Backend Inconsistency:** mengapa perilaku satu layanan bisa berbeda ketika ditangani instance backend yang berbeda.
-
-Lakukan pengujian hanya pada sistem atau aset yang **secara eksplisit mengizinkan pengujian dan termasuk dalam scope**.
-
-## 6. Target Pemahaman Setelah Roadmap Selesai
+## 5. Target Pemahaman Setelah Roadmap Selesai
 
 Setelah menyelesaikan materi ini, kamu diharapkan mampu menjelaskan alur berikut tanpa harus menghafal command:
 
