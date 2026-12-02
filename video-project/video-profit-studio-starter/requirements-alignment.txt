@@ -1,2 +1,0 @@
---only-binary=pocketsphinx
-pocketsphinx>=5.0.4,<6

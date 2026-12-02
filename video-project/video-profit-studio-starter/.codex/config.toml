@@ -1,6 +1,0 @@
-# Project-scoped configuration for the Codex Desktop app.
-# Subagents are enabled by default in current Codex; state explicitly for clarity.
-[agents]
-enabled = true
-max_concurrent_threads_per_session = 4
-# Keep the parent Codex-selected model/effort unless you have a tested preference.
