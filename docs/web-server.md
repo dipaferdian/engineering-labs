@@ -346,7 +346,422 @@ curl (Client)
 
 Tekan `Ctrl+C` pada terminal yang menjalankan server untuk menghentikannya. Python HTTP server ini digunakan untuk lab sederhana, bukan untuk deployment production.
 
-## 10. Mental Model End-to-End
+## 10. Struktur Konfigurasi Nginx di Ubuntu
+
+Nginx membaca konfigurasi dari file, kemudian menggunakan konfigurasi yang telah dimuat untuk menjalankan web server. File konfigurasi dan process Nginx yang sedang berjalan adalah dua hal berbeda.
+
+### 10.1. File utama dan directive `include`
+
+Pada instalasi paket Nginx standar Debian/Ubuntu, struktur konfigurasi umumnya seperti berikut:
+
+```text
+/etc/nginx/
+    ├── nginx.conf
+    ├── mime.types
+    ├── conf.d/
+    ├── sites-available/
+    └── sites-enabled/
+```
+
+| File / Directory | Fungsi |
+|---|---|
+| `nginx.conf` | File konfigurasi utama Nginx |
+| `mime.types` | Pemetaan ekstensi file ke MIME type |
+| `conf.d/` | Tempat menyimpan konfigurasi tambahan |
+| `sites-available/` | Tempat menyimpan file konfigurasi website yang tersedia |
+| `sites-enabled/` | Tempat memilih konfigurasi website yang akan disertakan |
+
+Pada konfigurasi standar Ubuntu, di dalam blok `http` biasanya terdapat:
+
+```nginx
+include /etc/nginx/conf.d/*.conf;
+include /etc/nginx/sites-enabled/*;
+```
+
+Directive `include` memerintahkan Nginx membaca file konfigurasi lain yang cocok dengan path atau pola tersebut. Periksa konfigurasi aktual karena struktur ini bisa berbeda pada instalasi lain.
+
+```bash
+# Inspect the main configuration
+cat /etc/nginx/nginx.conf
+
+# Test and display the complete configuration from disk
+sudo nginx -T
+```
+
+`nginx -T` menampilkan konfigurasi yang dibaca dari filesystem saat perintah dijalankan, bukan jaminan bahwa konfigurasi tersebut sudah diterapkan pada process yang sedang berjalan.
+
+### 10.2. Mengapa ada `sites-available` dan `sites-enabled`?
+
+Tujuannya adalah **memisahkan tempat penyimpanan konfigurasi dari pemilihan konfigurasi yang digunakan**.
+
+```text
+sites-available/                   sites-enabled/
+    website-a  <--------------------- website-a (symlink)
+    website-b                         (no symlink)
+    website-c  <--------------------- website-c (symlink)
+                                            ↑
+                                      nginx.conf
+                                      include sites-enabled/*;
+```
+
+Dalam contoh ini, konfigurasi `website-a` dan `website-c` disertakan oleh Nginx. Konfigurasi `website-b` tetap tersimpan tetapi tidak disertakan melalui `sites-enabled`.
+
+- **Available:** file konfigurasi tersedia, terlepas dari status penggunaannya.
+- **Enabled:** file konfigurasi dipilih untuk disertakan ketika Nginx memuat konfigurasi.
+
+Status enabled pada filesystem belum berarti konfigurasi sudah aktif pada process Nginx. Perubahan perlu dimuat melalui reload atau start/restart yang berhasil.
+
+### 10.3. Apa itu symbolic link?
+
+**Symbolic link (symlink)** adalah file khusus yang menyimpan referensi berupa path menuju file atau direktori lain. Secara sederhana, mirip shortcut.
+
+```bash
+# Create a symbolic link (target must already exist)
+sudo ln -s /etc/nginx/sites-available/web-server-lab \
+    /etc/nginx/sites-enabled/web-server-lab
+```
+
+```text
+sites-enabled/web-server-lab
+            │
+            │ symbolic link
+            ▼
+sites-available/web-server-lab
+            │
+            └── Original configuration content
+```
+
+Ketika Nginx membuka path di `sites-enabled`, sistem operasi mengikuti symlink menuju file aslinya. Tidak ada proses penyalinan atau sinkronisasi isi file.
+
+| Symbolic link (`ln -s`) | Copy (`cp`) |
+|---|---|
+| Menunjuk ke path file asli | Membuat file salinan terpisah |
+| Perubahan pada file asli dapat dibaca melalui link | Perubahan file asli tidak otomatis mengubah salinan |
+| Satu sumber isi konfigurasi | Dua file yang dapat memiliki isi berbeda |
+
+Untuk memeriksa link:
+
+```bash
+ls -l /etc/nginx/sites-enabled/
+readlink /etc/nginx/sites-enabled/web-server-lab
+realpath /etc/nginx/sites-enabled/web-server-lab
+```
+
+### 10.4. Mengapa perubahan di `sites-available` ikut terlihat di `sites-enabled`?
+
+Misalnya file asli awalnya memiliki directive:
+
+```nginx
+listen 127.0.0.1:8080;
+```
+
+Kemudian file asli diubah menjadi:
+
+```nginx
+listen 0.0.0.0:8080;
+```
+
+Kedua path dapat digunakan untuk membaca isi konfigurasi yang sama selama symlink masih menunjuk ke file asli:
+
+```bash
+cat /etc/nginx/sites-available/web-server-lab
+cat /etc/nginx/sites-enabled/web-server-lab
+```
+
+Namun, process Nginx masih menggunakan konfigurasi yang sebelumnya berhasil dimuat. Agar perubahan berlaku:
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+```text
+Edit original file
+        ↓
+New content available through symbolic link
+        ↓
+nginx -t: validate configuration
+        ↓
+Reload: read and apply configuration
+        ↓
+Running Nginx uses new configuration (if successful)
+```
+
+`nginx -t` memvalidasi konfigurasi, tetapi tidak menerapkan perubahan. `reload` meminta Nginx membaca ulang konfigurasi; jika konfigurasi baru gagal diterapkan, Nginx umumnya tetap menggunakan konfigurasi lama. Periksa listener aktual menggunakan `ss` setelah reload.
+
+### 10.5. Mengaktifkan dan menonaktifkan konfigurasi
+
+Mengaktifkan konfigurasi berarti membuat file tersebut disertakan dalam konfigurasi Nginx. Menonaktifkan konfigurasi berarti berhenti menyertakannya, **bukan menghapus file konfigurasi asli**.
+
+```bash
+# Enable a site: create the link if it does not already exist
+sudo ln -s /etc/nginx/sites-available/web-server-lab \
+    /etc/nginx/sites-enabled/web-server-lab
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+```bash
+# Verify the entry is a symbolic link before removing it
+ls -l /etc/nginx/sites-enabled/web-server-lab
+
+# Disable a site: remove only the symbolic link
+sudo unlink /etc/nginx/sites-enabled/web-server-lab
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Setelah symlink dihapus, file `/etc/nginx/sites-available/web-server-lab` tetap ada. Konfigurasi tidak lagi disertakan melalui link tersebut, selama tidak ada directive `include` lain yang membacanya.
+
+```text
+BEFORE DISABLE                  AFTER DISABLE
+sites-available/                sites-available/
+    web-server-lab                  web-server-lab
+          ↑
+          │ symlink
+sites-enabled/                  sites-enabled/
+    web-server-lab                  (no lab link)
+```
+
+Perlu dibedakan: menonaktifkan satu server block tidak berarti menghentikan seluruh service Nginx. Server block lain tetap dapat melayani request, termasuk pada port yang sama jika memang dikonfigurasi demikian.
+
+### 10.6. Mengapa tidak langsung membaca `sites-available`?
+
+Bisa. Nginx tidak mewajibkan dua folder tersebut. Secara konsep, kita dapat menggunakan:
+
+```nginx
+include /etc/nginx/sites-available/*;
+```
+
+Jika pola ini dipakai, semua file yang cocok akan disertakan. Untuk menonaktifkan satu konfigurasi tanpa menghapusnya, kita perlu memindahkan file keluar dari pola `include`, mengubah daftar file yang disertakan, atau menjadikan isi server block sebagai komentar.
+
+| Langsung membaca `sites-available` | Menggunakan `sites-enabled` |
+|---|---|
+| Semua file yang cocok dengan pola include dibaca | Hanya file yang dipilih melalui folder enabled yang dibaca |
+| Perlu mekanisme tambahan untuk menyimpan konfigurasi nonaktif | Konfigurasi nonaktif dapat tetap berada di folder available |
+| Tidak memerlukan symlink | Symlink memudahkan enable/disable tanpa mengubah file asli |
+
+Contoh alternatif yang juga valid adalah menyimpan konfigurasi langsung di `conf.d/` dan menyertakannya dengan `include /etc/nginx/conf.d/*.conf;`, atau menulis server block di dalam blok `http` pada `nginx.conf`.
+
+Jangan menambahkan include `sites-available/*` bersamaan dengan include `sites-enabled/*` tanpa memastikan tidak ada konfigurasi ganda. Untuk lab ini, pertahankan konvensi standar Ubuntu.
+
+**Mental model:**
+
+```text
+sites-available  → What configurations do we have?
+sites-enabled    → Which configurations should we load?
+Symbolic Link    → Reference to original configuration
+include          → Read selected configuration files
+nginx -t         → Validate configuration on disk
+reload           → Apply configuration to running Nginx
+```
+
+## 11. Lab Praktik Web Server dengan Nginx
+
+Lab ini menggunakan Nginx native di Ubuntu, HTTP tanpa TLS, dan satu website statis pada `127.0.0.1:8080`. Tidak perlu DNS server tambahan atau Docker. Jalankan pada lingkungan lab sendiri; periksa konfigurasi yang sudah ada agar tidak mengganggu layanan lain.
+
+### 11.1. Service dan process
+
+Jika belum terpasang:
+
+```bash
+sudo apt update
+sudo apt install nginx
+```
+
+```bash
+systemctl status nginx
+ps -ef | grep '[n]ginx'
+sudo ss -ltnp | grep nginx
+```
+
+Master process membaca konfigurasi dan mengelola worker process. Worker process menangani koneksi dan request. Paket Nginx Ubuntu bisa langsung menjalankan service dengan listener default; periksa hasil `ss` dan jangan membuka layanan ke jaringan bersama tanpa kebutuhan.
+
+### 11.2. Membuat document root dan resource
+
+Pastikan direktori berikut memang khusus untuk lab sebelum menulis file.
+
+```bash
+sudo mkdir -p /var/www/web-server-lab
+
+sudo tee /var/www/web-server-lab/index.html > /dev/null <<'HTML'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Server Lab</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Hello from Nginx</h1>
+    <a href="/about.html">About</a>
+</body>
+</html>
+HTML
+
+sudo tee /var/www/web-server-lab/about.html > /dev/null <<'HTML'
+<h1>About Page</h1>
+HTML
+
+sudo tee /var/www/web-server-lab/style.css > /dev/null <<'CSS'
+body { font-family: Arial, sans-serif; margin: 40px; }
+CSS
+```
+
+**Document root** merupakan direktori yang digunakan Nginx untuk membentuk path filesystem dari URI sesuai konfigurasi.
+
+### 11.3. Membuat dan mengaktifkan konfigurasi
+
+Periksa apakah port `8080` sudah digunakan:
+
+```bash
+sudo ss -ltnp '( sport = :8080 )'
+```
+
+Jika sudah ada listener yang tidak terkait lab, pilih port kosong dan sesuaikan contoh berikut. Jika konfigurasi `web-server-lab` sudah ada, periksa isinya sebelum mengedit; tidak perlu membuat symlink kedua.
+
+```bash
+sudo nano /etc/nginx/sites-available/web-server-lab
+```
+
+```nginx
+server {
+    listen 127.0.0.1:8080;
+
+    root /var/www/web-server-lab;
+    index index.html;
+
+    access_log /var/log/nginx/web-server-lab.access.log;
+    error_log /var/log/nginx/web-server-lab.error.log;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+```
+
+| Directive | Fungsi |
+|---|---|
+| `server {}` | Mendefinisikan server block |
+| `listen` | Menentukan alamat dan port listener |
+| `root` | Menentukan document root |
+| `index` | Menentukan file index untuk request direktori |
+| `location` | Menentukan konfigurasi penanganan URI |
+| `try_files` | Memeriksa keberadaan file atau direktori, atau menghasilkan 404 jika tidak cocok |
+| `access_log` | Mencatat HTTP request |
+| `error_log` | Mencatat error Nginx |
+
+```bash
+# Create the link only if it does not already exist
+sudo ln -s /etc/nginx/sites-available/web-server-lab \
+    /etc/nginx/sites-enabled/web-server-lab
+
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Jika Nginx belum berjalan, gunakan `sudo nginx -t && sudo systemctl start nginx` sebagai pengganti reload. Tidak perlu menonaktifkan konfigurasi website default jika tidak ada konflik listener.
+
+```bash
+sudo ss -ltnp '( sport = :8080 )'
+```
+
+Listener yang diharapkan adalah `127.0.0.1:8080`.
+
+### 11.4. Mengamati HTTP request dan response
+
+```bash
+curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/about.html
+curl -i http://127.0.0.1:8080/style.css
+curl -i http://127.0.0.1:8080/not-found.html
+```
+
+| Request path | File yang dicari/dilayani | Status yang diharapkan |
+|---|---|---|
+| `/` | `/var/www/web-server-lab/index.html` | `200 OK` |
+| `/about.html` | `/var/www/web-server-lab/about.html` | `200 OK` |
+| `/style.css` | `/var/www/web-server-lab/style.css` | `200 OK` |
+| `/not-found.html` | File tidak tersedia | `404 Not Found` |
+
+```text
+GET /about.html
+        ↓
+Nginx: root /var/www/web-server-lab
+        ↓
+/var/www/web-server-lab/about.html
+        ↓
+Read file → HTTP 200 OK + HTML
+```
+
+HTTP path bukan otomatis path filesystem; konfigurasi web server menentukan pemetaannya.
+
+### 11.5. Mengamati log dan traffic
+
+Di terminal pertama:
+
+```bash
+sudo tail -f /var/log/nginx/web-server-lab.access.log
+```
+
+Di terminal kedua, ulangi beberapa request `curl` sebelumnya. Perhatikan source IP, method, path, dan status code pada log. Untuk melihat error log:
+
+```bash
+sudo tail -f /var/log/nginx/web-server-lab.error.log
+```
+
+Tidak setiap response 404 menghasilkan entri error log, khususnya dengan `try_files`.
+
+Jika `tcpdump` tersedia, jalankan di terminal terpisah:
+
+```bash
+sudo tcpdump -i lo -nn -A 'tcp port 8080'
+```
+
+Kemudian ulangi `curl`. Karena lab menggunakan HTTP tanpa TLS, isi HTTP dapat terlihat pada packet capture. Hentikan `tail` atau `tcpdump` dengan `Ctrl+C`.
+
+### 11.6. Eksperimen bind address
+
+Pada jaringan pribadi/lab yang dikelola sendiri, kamu dapat menguji perbedaan tiga bentuk `listen`:
+
+| Directive | Listener IPv4 |
+|---|---|
+| `listen 127.0.0.1:8080;` | Loopback saja |
+| `listen 192.168.8.100:8080;` | Alamat lokal tertentu (contoh; ganti dengan IP aktual) |
+| `listen 0.0.0.0:8080;` | Semua alamat IPv4 lokal yang sesuai |
+
+```bash
+ip -br -4 addr
+sudo nano /etc/nginx/sites-available/web-server-lab
+sudo nginx -t && sudo systemctl reload nginx
+sudo ss -ltnp '( sport = :8080 )'
+```
+
+Ubah satu directive `listen` pada satu waktu. Coba akses melalui loopback dan alamat IP Wi-Fi yang aktual. Akses dari perangkat lain bergantung pada firewall, routing, dan kebijakan jaringan. Jangan menggunakan wildcard bind pada jaringan bersama untuk eksperimen ini; kembalikan ke `listen 127.0.0.1:8080;` dan reload setelah selesai.
+
+### 11.7. Eksperimen enable dan disable
+
+Dengan konfigurasi loopback yang berfungsi, hapus symlink lab (setelah memastikan bahwa entry tersebut benar-benar symbolic link):
+
+```bash
+ls -l /etc/nginx/sites-enabled/web-server-lab
+sudo unlink /etc/nginx/sites-enabled/web-server-lab
+sudo nginx -t && sudo systemctl reload nginx
+ls -l /etc/nginx/sites-available/web-server-lab
+sudo ss -ltnp '( sport = :8080 )'
+curl -v http://127.0.0.1:8080/
+```
+
+File asli masih ada. Jika tidak ada konfigurasi lain yang memakai endpoint itu, listener lab akan berhenti menerima koneksi baru dan `curl` biasanya menghasilkan `Connection refused`. Aktifkan kembali dengan membuat symlink dan reload sebagaimana dijelaskan pada bagian 10.5.
+
+### 11.8. Service lifecycle (opsional)
+
+Hanya jika Nginx tidak digunakan oleh layanan lain, coba `sudo systemctl stop nginx`, lalu amati `ss` dan `curl`. Jalankan kembali dengan `sudo systemctl start nginx` setelah memastikan `sudo nginx -t` berhasil.
+
+| Kondisi | TCP connection | HTTP response |
+|---|---|---|
+| Listener tersedia, file tersedia | Berhasil | `200 OK` |
+| Listener tersedia, file tidak ditemukan | Berhasil | `404 Not Found` |
+| Tidak ada listener dan koneksi ditolak | Gagal | Tidak ada |
+
+**Target pemahaman lab:** dapat menjelaskan hubungan process, listener, konfigurasi, symbolic link, document root, HTTP response, dan access log. Semua output di atas adalah hasil yang diharapkan, bukan hasil eksekusi pada laptopmu.
+
+## 12. Mental Model End-to-End
 
 ```text
 User / Client
@@ -379,7 +794,7 @@ Client
 
 Diagram ini menggambarkan dua kemungkinan cara web server melayani request. Tidak setiap request harus mencapai backend atau database, dan fungsi-fungsi tersebut tidak harus berjalan pada mesin terpisah.
 
-## 11. Ringkasan Konsep
+## 13. Ringkasan Konsep
 
 ```text
 IP Address
@@ -406,7 +821,7 @@ Backend Application
 
 **Inti pembelajaran:** Web server adalah software yang menerima dan melayani HTTP request. Ia dapat menyajikan resource langsung atau berinteraksi dengan aplikasi backend untuk menghasilkan response.
 
-## 12. Topik Berikutnya
+## 14. Topik Berikutnya
 
 ```text
 [1] Web Server
