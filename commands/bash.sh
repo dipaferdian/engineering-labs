@@ -28,3 +28,6 @@ for i in $(seq 1 10); do
     curl -i -X GET balancer.hackycorp.com
     echo "----------------------------"
 done
+
+# check port in used
+sudo ss -ltnp '( sport = :8081 or sport = :9000 )'
