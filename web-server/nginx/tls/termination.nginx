@@ -1,0 +1,37 @@
+server {
+    listen 127.0.0.1:8443 ssl;
+    server_name tls.lab.test;
+
+    ssl_certificate
+        /etc/nginx/tls/tls-lab/server.crt;
+
+    ssl_certificate_key
+        /etc/nginx/tls/tls-lab/server.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    ssl_session_cache shared:TLSLAB:10m;
+    ssl_session_timeout 10m;
+
+    access_log /var/log/nginx/tls-lab.access.log;
+    error_log /var/log/nginx/tls-lab.error.log;
+
+    location / {
+        proxy_pass http://product_backend;
+
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+
+server {
+    listen 127.0.0.1:8083;
+    server_name tls.lab.test;
+
+    return 308 https://tls.lab.test:8443$request_uri;
+}

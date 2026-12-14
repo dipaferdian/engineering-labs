@@ -19,9 +19,7 @@ const server = http.createServer((req, res) => {
     activeRequests--;
   });
 
-  console.log(
-    `[${INSTANCE}] ${req.method} ${req.url} ` + `active=${activeRequests}`,
-  );
+  console.log(`[${INSTANCE}] ${req.method} ${req.url}`);
 
   setTimeout(() => {
     if (res.destroyed) return;
@@ -39,6 +37,11 @@ const server = http.createServer((req, res) => {
       request_count: currentRequest,
       active_requests: activeRequests,
       processing_time_ms: Date.now() - startTime,
+      socket_encrypted: Boolean(req.socket.encrypted),
+      backend_protocol: req.socket.encrypted ? "https" : "http",
+      x_real_ip: req.headers["x-real-ip"] || null,
+      x_forwarded_for: req.headers["x-forwarded-for"] || null,
+      x_forwarded_proto: req.headers["x-forwarded-proto"] || null,
     };
 
     res.writeHead(200, {
