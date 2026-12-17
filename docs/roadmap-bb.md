@@ -1,43 +1,43 @@
-# Engineering Labs — Web Pentesting & Cybersecurity Roadmap
+# Engineering Labs — Bug Bounty & Cybersecurity Roadmap
 
-> **Main track:** Web Pentesting → Web Vulnerability Research.
+> **Main track:** Bug Bounty (fokus Web & API Security) → Web Vulnerability Research.
 >
 > **Supporting track:** Cybersecurity fundamentals yang diperdalam ketika relevan, kemudian diperluas secara bertahap.
 >
 > **Prinsip:** Depth over breadth. Understanding over memorization. Mechanism over tools. Evidence over assumptions. Mastery over completion.
 >
-> **Referensi mentor:** Thomas “Tommy” DeVoss (`dawgyg`, [@thedawgyg](https://x.com/thedawgyg)). Roadmap ini merupakan adaptasi Engineering Labs, bukan kurikulum resmi atau klaim bahwa mentor tersebut mengajarkan urutan ini.
->
 > **Posisi berikutnya:** WEB-01 — HTTP Deep Dive for Web Security, dimulai dari satu pertanyaan: apa yang sebenarnya dilakukan aplikasi ketika menerima HTTP request, dan bagian mana dari request yang dapat dikendalikan client?
 
 ## 1. Tujuan dan posisi awal
+
+Bug Bounty adalah program yang mengizinkan security researcher melaporkan vulnerability sesuai scope dan kebijakan program, dengan kemungkinan reward apabila laporan memenuhi kriteria. Bug Bounty merupakan konteks penerapan riset dan pelaporan, bukan nama teknik pengujian. Reward tidak dijamin.
 
 Web Pentesting (Web Penetration Testing) adalah pengujian keamanan aplikasi web secara sistematis dalam scope yang diizinkan. Tujuannya mengidentifikasi kelemahan, membuktikan dampaknya, menjelaskan penyebabnya, serta membantu pemilik sistem memperbaiki dan memverifikasi perbaikan.
 
 Vulnerability Research adalah kegiatan meneliti kelemahan software atau sistem, termasuk memahami implementasi, memeriksa asumsi keamanan, membuktikan root cause, dan mendokumentasikan hasil. Keduanya saling berhubungan, tetapi assessment terhadap sebuah aplikasi tidak selalu memerlukan penemuan vulnerability baru.
 
-Kita tidak perlu menunggu sampai menguasai seluruh operating system, cloud, reverse engineering, atau binary security untuk memulai Web Pentesting. Fondasi networking dan web infrastructure yang sudah dibahas cukup untuk mulai belajar dan melakukan eksperimen dasar. Fondasi tersebut belum berarti seluruh kompetensi pentester telah dikuasai.
+Kita tidak perlu menunggu sampai menguasai seluruh operating system, cloud, reverse engineering, atau binary security untuk memulai pembelajaran Bug Bounty berbasis Web Security. Fondasi networking dan web infrastructure yang sudah dibahas cukup untuk mulai belajar dan melakukan eksperimen dasar. Fondasi tersebut belum berarti seluruh kompetensi pentester telah dikuasai.
 
 ### Materi yang sudah dibahas
 
 Roadmap ini melanjutkan `roadmap.md` (Roadmap Infrastruktur Web dan Arsitektur Server) dan menyesuaikan prioritas dari `cybersecurity-roadmap.md`. Kedua dokumen tersebut tetap menjadi referensi. Tidak perlu mengulang seluruh lab sebelumnya, kecuali ada gap pemahaman yang memengaruhi topik baru.
 
-| Fondasi | Mental model | Hubungan dengan Web Security |
-|---|---|---|
-| Hostname dan DNS | Menemukan alamat tujuan | Name resolution, DNS trust, subdomain configuration |
-| IP, routing, TCP | Mencapai host dan membangun komunikasi | Network exposure, TCP stream, internal reachability |
-| TLS dan HTTP | Melindungi komunikasi dan menukar pesan aplikasi | Server identity, message parsing, client-controlled input |
-| Web Server | Menerima dan melayani HTTP request | Static files, filesystem exposure |
-| Virtual Host | Memilih konfigurasi website | Host header trust, default virtual host |
-| Reverse Proxy | Meneruskan request | Forwarding headers, trust boundary, parser consistency |
-| Load Balancer | Memilih backend instance | Session state dan consistency |
-| TLS Termination | Menentukan endpoint TLS | Certificate verification, upstream encryption |
-| CDN, WAF, Caching | Distribusi, inspeksi, penggunaan ulang response | Origin exposure, cache isolation, keterbatasan WAF |
-| Service Discovery, Health Checks, Failover | Menemukan instance yang layak dan mengalihkan traffic | Internal service trust, endpoint exposure, resilience |
+| Fondasi                                    | Mental model                                          | Hubungan dengan Web Security                              |
+| ------------------------------------------ | ----------------------------------------------------- | --------------------------------------------------------- |
+| Hostname dan DNS                           | Menemukan alamat tujuan                               | Name resolution, DNS trust, subdomain configuration       |
+| IP, routing, TCP                           | Mencapai host dan membangun komunikasi                | Network exposure, TCP stream, internal reachability       |
+| TLS dan HTTP                               | Melindungi komunikasi dan menukar pesan aplikasi      | Server identity, message parsing, client-controlled input |
+| Web Server                                 | Menerima dan melayani HTTP request                    | Static files, filesystem exposure                         |
+| Virtual Host                               | Memilih konfigurasi website                           | Host header trust, default virtual host                   |
+| Reverse Proxy                              | Meneruskan request                                    | Forwarding headers, trust boundary, parser consistency    |
+| Load Balancer                              | Memilih backend instance                              | Session state dan consistency                             |
+| TLS Termination                            | Menentukan endpoint TLS                               | Certificate verification, upstream encryption             |
+| CDN, WAF, Caching                          | Distribusi, inspeksi, penggunaan ulang response       | Origin exposure, cache isolation, keterbatasan WAF        |
+| Service Discovery, Health Checks, Failover | Menemukan instance yang layak dan mengalihkan traffic | Internal service trust, endpoint exposure, resilience     |
 
 Status seluruh fondasi di atas adalah **Discussed (materi telah dibahas)**, bukan otomatis Mastered. Lab hanya dinyatakan selesai setelah pengguna mengonfirmasi hasilnya.
 
-Gap utama menuju Web Pentesting adalah memahami aplikasi dan browser: bagaimana input diparsing, identitas dibuat, hak akses ditegakkan, data diproses, dan output diinterpretasikan.
+Gap teknis utama menuju Bug Bounty dengan fokus web adalah memahami aplikasi dan browser: bagaimana input diparsing, identitas dibuat, hak akses ditegakkan, data diproses, dan output diinterpretasikan.
 
 ## 2. Dua jalur yang saling mendukung
 
@@ -48,7 +48,7 @@ Gap utama menuju Web Pentesting adalah memahami aplikasi dan browser: bagaimana 
               |                         |
               v                         v
         MAIN TRACK                SUPPORTING TRACK
-        Web Pentesting           Cybersecurity Fundamentals
+        Bug Bounty               Cybersecurity Fundamentals
               |                         |
          HTTP / Browser <------> Networking / OS
          Identity       <------> Cryptography / Trust
@@ -62,7 +62,7 @@ Gap utama menuju Web Pentesting adalah memahami aplikasi dan browser: bagaimana 
                   Vulnerability Research
 ```
 
-Main track menjawab: bagaimana aplikasi web bekerja, di mana security policy ditegakkan, dan mengapa kelemahan muncul?
+Main track menjawab: bagaimana aplikasi web bekerja, di mana security policy ditegakkan, mengapa kelemahan muncul, dan bagaimana melaporkannya secara bertanggung jawab dalam scope program Bug Bounty?
 
 Supporting track menjawab: mekanisme sistem apa yang harus dipahami agar analisis pada main track benar-benar dapat dijelaskan?
 
@@ -70,22 +70,22 @@ Contoh: ketika mempelajari Path Traversal, kita memperdalam filesystem dan path 
 
 Alokasi 60% main track, 30% supporting track, dan 10% membaca riset dapat dijadikan orientasi jika membantu. Ini bukan jadwal wajib. Jika konsep fundamental belum dipahami, gunakan waktu sebanyak yang diperlukan. Tidak ada kuota materi atau lab per hari.
 
-## 3. Main track — Web Pentesting
+## 3. Main track — Bug Bounty (Web & API Security)
 
 Tabel berikut adalah peta arah, bukan daftar materi yang harus segera diselesaikan. Kelompok materi dapat dipisah menjadi beberapa sesi kecil. Urutan dapat disesuaikan dengan gap pemahaman, dan konsep yang sudah dikuasai tidak perlu diulang tanpa alasan.
 
-| ID | Tahap | Pertanyaan utama | Status |
-|---|---|---|---|
-| WEB-01 | HTTP Deep Dive | Bagaimana HTTP message dibentuk, dikirim, diparsing, dan diproses? | Next |
-| WEB-02 | Web & Browser Internals | Bagaimana browser menentukan origin, menjalankan code, dan mengatur akses data? | Planned |
-| WEB-03 | Authentication & Session | Bagaimana aplikasi mengetahui identitas client pada request berikutnya? | Planned |
-| WEB-04 | Authorization & Access Control | Bagaimana aplikasi memastikan pengguna berhak melakukan suatu operasi? | Planned |
-| WEB-05 | Server-side Security | Bagaimana data client diproses oleh backend dan interpreter lain? | Planned |
-| WEB-06 | Client-side Security | Bagaimana browser menginterpretasikan data dan menjalankan code? | Planned |
-| WEB-07 | API & Business Logic Security | Bagaimana aplikasi menegakkan aturan bisnis, state, dan batas akses API? | Planned |
-| WEB-08 | Advanced Web & Infrastructure Security | Apa yang terjadi ketika proxy, cache, dan backend memiliki asumsi berbeda? | Planned |
-| WEB-09 | Web Security Assessment | Bagaimana melakukan pengujian terstruktur dan menghasilkan laporan yang dapat diverifikasi? | Planned |
-| WEB-10 | Web Vulnerability Research | Bagaimana meneliti source code dan membuktikan penyebab kelemahan yang lebih kompleks? | Planned |
+| ID     | Tahap                                  | Pertanyaan utama                                                                                                            | Status  |
+| ------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------- |
+| WEB-01 | HTTP Deep Dive                         | Bagaimana HTTP message dibentuk, dikirim, diparsing, dan diproses?                                                          | Next    |
+| WEB-02 | Web & Browser Internals                | Bagaimana browser menentukan origin, menjalankan code, dan mengatur akses data?                                             | Planned |
+| WEB-03 | Authentication & Session               | Bagaimana aplikasi mengetahui identitas client pada request berikutnya?                                                     | Planned |
+| WEB-04 | Authorization & Access Control         | Bagaimana aplikasi memastikan pengguna berhak melakukan suatu operasi?                                                      | Planned |
+| WEB-05 | Server-side Security                   | Bagaimana data client diproses oleh backend dan interpreter lain?                                                           | Planned |
+| WEB-06 | Client-side Security                   | Bagaimana browser menginterpretasikan data dan menjalankan code?                                                            | Planned |
+| WEB-07 | API & Business Logic Security          | Bagaimana aplikasi menegakkan aturan bisnis, state, dan batas akses API?                                                    | Planned |
+| WEB-08 | Advanced Web & Infrastructure Security | Apa yang terjadi ketika proxy, cache, dan backend memiliki asumsi berbeda?                                                  | Planned |
+| WEB-09 | Bug Bounty Methodology & Reporting     | Bagaimana memahami kebijakan program, melakukan pengujian yang diizinkan, dan menghasilkan laporan yang dapat diverifikasi? | Planned |
+| WEB-10 | Web Vulnerability Research             | Bagaimana meneliti source code dan membuktikan penyebab kelemahan yang lebih kompleks?                                      | Planned |
 
 ### WEB-01 — HTTP Deep Dive for Web Security
 
@@ -175,9 +175,13 @@ Tidak perlu mempelajari semua kelas vulnerability sekaligus. Pilih satu data flo
 
 **Bukti pemahaman:** mampu menunjukkan layer yang membuat keputusan, menjelaskan perbedaan interpretasi, dan membuktikan kebijakan aman tanpa mengandalkan WAF sebagai satu-satunya perlindungan.
 
-### WEB-09 — Web Security Assessment
+### WEB-09 — Bug Bounty Methodology & Reporting
 
-**Fokus:** scope dan izin, application mapping, threat modeling, test plan, manual verification, evidence collection, impact assessment, reporting, remediation, retesting, dan keterbatasan hasil pengujian.
+**Fokus:** program policy, in-scope/out-of-scope assets, batas pengujian, application mapping, threat modeling, test plan, manual verification, evidence collection, impact assessment, reporting, triage, responsible disclosure, remediation, retesting yang diizinkan, dan keterbatasan hasil pengujian.
+
+**Perbedaan dengan Web Pentesting:** pentesting biasanya merupakan assessment dengan cakupan dan tujuan yang disepakati; Bug Bounty berfokus pada penemuan dan pelaporan vulnerability yang memenuhi kebijakan program. Kemampuan teknis web pentesting tetap digunakan sebagai fondasi.
+
+**Sebelum pengujian pada program nyata:** baca kebijakan terbaru, pastikan aset dan jenis pengujian diizinkan, pahami batas rate dan akses data, serta aturan pelaporan dan disclosure. Bila izin tidak jelas, jangan lakukan pengujian. Gunakan data dan akun uji yang diizinkan, minimalkan dampak, dan jangan mengakses data pengguna lain. Prioritaskan kualitas bukti, bukan jumlah laporan atau reward.
 
 **Lab inti:** lakukan assessment terhadap aplikasi dummy sendiri atau aplikasi training yang memberikan izin eksplisit. Tulis laporan yang membedakan fakta, hipotesis, risiko, dan keterbatasan. Tidak perlu mencari banyak temuan; satu temuan dengan root cause dan bukti yang jelas lebih berguna daripada daftar panjang tanpa validasi.
 
@@ -193,22 +197,22 @@ Tidak perlu mempelajari semua kelas vulnerability sekaligus. Pilih satu data flo
 
 ## 4. Supporting track — Cybersecurity yang lebih luas
 
-Supporting track bukan kurikulum wajib sebelum memulai Web Pentesting. Pelajari bagian yang diperlukan saat menemukan gap, lalu kembali ke main track. Setelah fondasi web lebih matang, lanjutkan eksplorasi bidang lain berdasarkan minat dan kebutuhan.
+Supporting track bukan kurikulum wajib sebelum memulai pembelajaran Bug Bounty. Pelajari bagian yang diperlukan saat menemukan gap, lalu kembali ke main track. Setelah fondasi web lebih matang, lanjutkan eksplorasi bidang lain berdasarkan minat dan kebutuhan.
 
-| Ketika mempelajari | Fundamental yang diperluas | Pertanyaan yang harus terjawab |
-|---|---|---|
-| HTTP parsing | TCP stream, socket, encoding | Mengapa satu TCP packet bukan selalu satu HTTP message? |
-| Session dan JWT | Hash, MAC, digital signature, randomness, PKI | Apa yang dibuktikan cryptographic verification dan apa yang tidak? |
-| Access control | Identity, privilege, trust boundary, least privilege | Siapa yang boleh mengakses resource, dan siapa yang memverifikasi? |
-| SQL injection | Database, SQL, query parsing, parameter binding | Bagaimana database membedakan instruksi dan data? |
-| Path traversal dan upload | Linux filesystem, path resolution, permissions, MIME | Bagaimana aplikasi dan OS menentukan file yang diakses? |
-| Command injection | Shell, process, syscall, environment, arguments | Apa bedanya menjalankan executable dengan menginterpretasikan shell command? |
-| SSRF | DNS, IP routing, network segmentation, HTTP client | Mengapa backend dapat memiliki akses jaringan berbeda dari client? |
-| XSS | JavaScript, HTML parsing, DOM, browser origin | Bagaimana browser membedakan data dan executable code? |
-| Race condition | Concurrency, transaction, atomicity | Mengapa dua operasi yang aman secara terpisah dapat melanggar invariant? |
-| Cache dan proxy | HTTP semantics, reverse proxy, TLS, WAF | Apakah setiap layer memahami message dan cache key dengan cara yang sama? |
-| Deployment | systemd, container, namespaces, cgroups, IAM | Bagaimana privilege, resource, dan network access dibatasi? |
-| Native vulnerability research | C, assembly, memory, ELF/PE, debugging | Bagaimana CPU dan OS menjalankan serta melindungi program? |
+| Ketika mempelajari            | Fundamental yang diperluas                           | Pertanyaan yang harus terjawab                                               |
+| ----------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
+| HTTP parsing                  | TCP stream, socket, encoding                         | Mengapa satu TCP packet bukan selalu satu HTTP message?                      |
+| Session dan JWT               | Hash, MAC, digital signature, randomness, PKI        | Apa yang dibuktikan cryptographic verification dan apa yang tidak?           |
+| Access control                | Identity, privilege, trust boundary, least privilege | Siapa yang boleh mengakses resource, dan siapa yang memverifikasi?           |
+| SQL injection                 | Database, SQL, query parsing, parameter binding      | Bagaimana database membedakan instruksi dan data?                            |
+| Path traversal dan upload     | Linux filesystem, path resolution, permissions, MIME | Bagaimana aplikasi dan OS menentukan file yang diakses?                      |
+| Command injection             | Shell, process, syscall, environment, arguments      | Apa bedanya menjalankan executable dengan menginterpretasikan shell command? |
+| SSRF                          | DNS, IP routing, network segmentation, HTTP client   | Mengapa backend dapat memiliki akses jaringan berbeda dari client?           |
+| XSS                           | JavaScript, HTML parsing, DOM, browser origin        | Bagaimana browser membedakan data dan executable code?                       |
+| Race condition                | Concurrency, transaction, atomicity                  | Mengapa dua operasi yang aman secara terpisah dapat melanggar invariant?     |
+| Cache dan proxy               | HTTP semantics, reverse proxy, TLS, WAF              | Apakah setiap layer memahami message dan cache key dengan cara yang sama?    |
+| Deployment                    | systemd, container, namespaces, cgroups, IAM         | Bagaimana privilege, resource, dan network access dibatasi?                  |
+| Native vulnerability research | C, assembly, memory, ELF/PE, debugging               | Bagaimana CPU dan OS menjalankan serta melindungi program?                   |
 
 ### Arah perluasan jangka panjang
 
@@ -258,15 +262,15 @@ Jika belum memahami satu poin, kembali ke bagian yang belum jelas. Tidak perlu m
 
 Gunakan environment yang sudah dimiliki: Linux, Nginx, JavaScript/Node.js (utamakan built-in modules). Tidak wajib mengganti OS atau memasang banyak tools.
 
-| Tool | Kapan digunakan | Apa yang dibuktikan |
-|---|---|---|
-| `curl` | Sejak WEB-01 | HTTP request/response dan perilaku endpoint |
-| Browser DevTools | Sejak WEB-01/02 | Request browser, DOM, cookie, storage, security policy |
-| Burp Suite Community | Setelah memahami request dasar | Mengamati request via forward proxy dan mengulang eksperimen manual |
-| `ss`, `tcpdump`, `openssl` | Ketika menganalisis network/TLS | Listener, TCP traffic, certificate verification |
-| `strace`, `journalctl` | Ketika masuk OS atau service behavior | System call dan log process/service |
-| `node:crypto`, `node:test` | Ketika belajar crypto dan verification | Cryptographic operation yang sesuai dan regression test |
-| GDB, Ghidra, sanitizers | Ketika masuk native research | Runtime behavior dan binary/memory analysis |
+| Tool                       | Kapan digunakan                        | Apa yang dibuktikan                                                 |
+| -------------------------- | -------------------------------------- | ------------------------------------------------------------------- |
+| `curl`                     | Sejak WEB-01                           | HTTP request/response dan perilaku endpoint                         |
+| Browser DevTools           | Sejak WEB-01/02                        | Request browser, DOM, cookie, storage, security policy              |
+| Burp Suite Community       | Setelah memahami request dasar         | Mengamati request via forward proxy dan mengulang eksperimen manual |
+| `ss`, `tcpdump`, `openssl` | Ketika menganalisis network/TLS        | Listener, TCP traffic, certificate verification                     |
+| `strace`, `journalctl`     | Ketika masuk OS atau service behavior  | System call dan log process/service                                 |
+| `node:crypto`, `node:test` | Ketika belajar crypto dan verification | Cryptographic operation yang sesuai dan regression test             |
+| GDB, Ghidra, sanitizers    | Ketika masuk native research           | Runtime behavior dan binary/memory analysis                         |
 
 Tools tidak menggantikan pemahaman protocol. Untuk proxy HTTPS lab, pelajari CA trust terlebih dahulu; gunakan browser profile khusus, hindari credential nyata, dan hapus trust CA lab setelah selesai bila dipasang. Jangan menonaktifkan certificate verification sebagai solusi permanen.
 
@@ -303,27 +307,35 @@ Gunakan template ringan ini. Tambah bagian hanya apabila diperlukan.
 # Concept / Experiment
 
 ## Question
+
 Apa satu pertanyaan yang ingin dijawab?
 
 ## Mental model
+
 Definisi, tujuan, komponen, data flow, trust boundary.
 
 ## Scope and environment
+
 Izin, endpoint lokal, versi software, data dummy, asumsi.
 
 ## Hypothesis and baseline
+
 Perilaku yang diprediksi, alasan, kondisi normal.
 
 ## Experiment and evidence
+
 Command/code/config, hasil aktual, log/packet, interpretasi.
 
 ## Root cause and mitigation
+
 Mekanisme penyebab, perbaikan, trade-off.
 
 ## Verification and cleanup
+
 Retest, regression test, pemulihan konfigurasi.
 
 ## Understanding and open questions
+
 Penjelasan dengan bahasa sendiri; bagian yang masih belum dipahami.
 ```
 
@@ -363,6 +375,6 @@ WEB-04 Authorization                 Planned
 
 Pada sesi berikutnya, fokus hanya pada HTTP request sebagai message dan lifecycle penerimaannya oleh aplikasi Node.js. Kita akan menghubungkan satu request dengan data yang diterima server, parsing, socket, dan response; setelah itu baru melanjutkan ke konsep lain jika pemahaman sudah cukup.
 
-**Status:** belum ada lab Web Pentesting yang ditandai selesai dalam roadmap baru. Dokumen ini adalah rencana belajar, bukan laporan pengujian. File `roadmap.md` dan `cybersecurity-roadmap.md` tetap tidak diubah; dokumen ini menjadi jalur belajar aktif yang lebih langsung menuju Web Pentesting.
+**Status:** belum ada lab pada main track Bug Bounty yang ditandai selesai. Dokumen ini adalah rencana belajar, bukan laporan pengujian. File `roadmap.md`, `cybersecurity-roadmap.md`, dan `web-pentesting-roadmap.md` tetap tidak diubah; dokumen `bug-bounty-roadmap.md` menjadi jalur belajar aktif dengan fokus Web & API Security.
 
 > Ukuran kemajuan adalah kemampuan menjelaskan, memprediksi, membuktikan, dan memperbaiki mekanisme — bukan seberapa banyak topik yang selesai.
