@@ -2,9 +2,9 @@
 
 > **Main track:** Web & Application Engineering — memahami protocol, browser, application runtime, identity, data flow, dan interaksi antarkomponen.
 >
-> **Supporting track:** Cybersecurity — memperdalam fundamental sistem ketika relevan dan memperluas kompetensi secara bertahap.
+> **Supporting track:** Systems & Infrastructure Engineering — memahami operating system, networking, runtime, storage, distributed systems, dan infrastructure dari fundamental hingga production.
 >
-> **Security mindset:** perspektif lintas materi, bukan jalur atau kategori lab tersendiri. Bug bounty dan pentesting merupakan bentuk penerapan kemampuan, bukan nama roadmap.
+> **Hacker mindset:** rasa ingin tahu, eksplorasi, membongkar abstraction, mempertanyakan asumsi, dan membuktikan perilaku sistem melalui eksperimen. Security mindset merupakan salah satu dimensinya. Hacking, bug bounty, dan pentesting adalah penerapan opsional dalam scope yang diizinkan, bukan jalur belajar.
 >
 > **Prinsip:** Depth over breadth. Understanding over memorization. Mechanism over tools. Evidence over assumptions. Mastery over completion.
 >
@@ -14,9 +14,9 @@
 
 ## 1. Tujuan dan posisi awal
 
-Belajar berdasarkan mekanisme, bukan daftar vulnerability. Nama materi menjawab apa yang dipelajari: HTTP, URL, browser, session, access control, database, filesystem, dan sebagainya. Dalam setiap topik, gunakan security mindset untuk menanyakan asal data, asumsi kepercayaan, batas akses, cara validasi, kondisi gagal, bukti, dan perbaikan. Tidak perlu memaksakan eksperimen vulnerability pada setiap konsep.
+Belajar berdasarkan mekanisme, bukan daftar vulnerability. Nama materi menjawab apa yang dipelajari: HTTP, URL, browser, session, access control, database, filesystem, dan sebagainya. Dalam setiap topik, gunakan hacker mindset untuk menanyakan asal data, asumsi kepercayaan, batas akses, cara validasi, kondisi gagal, bukti, dan perbaikan. Tidak perlu memaksakan eksperimen vulnerability pada setiap konsep.
 
-Cybersecurity tetap dipertahankan sebagai bidang pembelajaran yang lebih luas, karena mencakup network, operating system, cryptography, cloud, detection, dan bidang lain di luar aplikasi web. Web & Application Engineering dan Cybersecurity saling beririsan, bukan dua disiplin yang terisolasi.
+Systems & Infrastructure Engineering menjadi jalur pendukung untuk memahami mekanisme di bawah aplikasi: OS, network, storage, runtime, container, distributed systems, dan cloud. Fokusnya adalah cara sistem bekerja, termasuk performance, reliability, observability, dan security sebagai sifat sistem. Kedua jalur saling beririsan.
 
 Bug Bounty adalah program yang mengizinkan security researcher melaporkan vulnerability sesuai scope dan kebijakan program, dengan kemungkinan reward apabila laporan memenuhi kriteria. Bug Bounty merupakan konteks penerapan riset dan pelaporan, bukan nama teknik pengujian. Reward tidak dijamin.
 
@@ -24,11 +24,11 @@ Web Pentesting (Web Penetration Testing) adalah pengujian keamanan aplikasi web 
 
 Vulnerability Research adalah kegiatan meneliti kelemahan software atau sistem, termasuk memahami implementasi, memeriksa asumsi keamanan, membuktikan root cause, dan mendokumentasikan hasil. Riset dan assessment saling berhubungan, tetapi assessment terhadap sebuah aplikasi tidak selalu memerlukan penemuan vulnerability baru.
 
-Kita tidak perlu menunggu sampai menguasai seluruh operating system, cloud, reverse engineering, atau binary security untuk mulai memahami aplikasi dan melakukan pengujian keamanan yang diizinkan. Fondasi networking dan web infrastructure yang sudah dibahas cukup untuk mulai belajar dan melakukan eksperimen dasar. Fondasi tersebut belum berarti seluruh kompetensi pentester telah dikuasai.
+Kita tidak perlu menunggu sampai menguasai seluruh operating system, cloud, reverse engineering, atau binary security untuk mulai memahami aplikasi dan melakukan pengujian keamanan yang diizinkan. Fondasi networking dan web infrastructure yang sudah dibahas cukup untuk mulai belajar dan melakukan eksperimen dasar. Fondasi tersebut belum berarti seluruh mekanisme sistem telah dikuasai.
 
 ### Materi yang sudah dibahas
 
-Roadmap ini melanjutkan `roadmap.md` (Roadmap Infrastruktur Web dan Arsitektur Server) dan menyesuaikan prioritas dari `cybersecurity-roadmap.md`. Kedua dokumen tersebut tetap menjadi referensi. Tidak perlu mengulang seluruh lab sebelumnya, kecuali ada gap pemahaman yang memengaruhi topik baru.
+Roadmap ini melanjutkan `roadmap.md` (Roadmap Infrastruktur Web dan Arsitektur Server) sebagai fondasi utama. `cybersecurity-roadmap.md` dipertahankan hanya sebagai referensi opsional, bukan jalur aktif. Tidak perlu mengulang seluruh lab sebelumnya, kecuali ada gap pemahaman yang memengaruhi topik baru.
 
 | Fondasi | Mental model | Perspektif keamanan |
 |---|---|---|
@@ -56,14 +56,14 @@ Gap teknis utama pada tahap berikutnya adalah memahami aplikasi dan browser: bag
               |                         |
               v                         v
         MAIN TRACK                SUPPORTING TRACK
- Web & Application Engineering       Cybersecurity
+ Web & Application Engineering       Systems & Infrastructure Engineering
               |                         |
          HTTP / Browser <------> Networking / OS
          Identity       <------> Cryptography / Trust
          Access Control <------> Permissions / Isolation
          Input Handling <------> Filesystem / Database
          API & Logic    <------> Concurrency / State
-         Infrastructure <-----> Network / Cloud Security
+         Infrastructure <-----> Networking / Cloud Infrastructure
               |                         |
               +------------+------------+
                            v
@@ -92,8 +92,8 @@ Tabel berikut adalah peta arah, bukan daftar materi yang harus segera diselesaik
 | WEB-06 | Client-side Execution & Data Handling | Bagaimana browser menginterpretasikan data dan menjalankan code? | Planned |
 | WEB-07 | API, State & Business Logic | Bagaimana aplikasi menegakkan aturan bisnis, state, dan batas akses API? | Planned |
 | WEB-08 | Advanced HTTP & Infrastructure Interactions | Apa yang terjadi ketika proxy, cache, dan backend memiliki asumsi berbeda? | Planned |
-| WEB-09 | Systematic Assessment & Technical Reporting | Bagaimana memahami kebijakan program, melakukan pengujian yang diizinkan, dan menghasilkan laporan yang dapat diverifikasi? | Planned |
-| WEB-10 | Source Code Analysis & Vulnerability Research | Bagaimana meneliti source code dan membuktikan penyebab kelemahan yang lebih kompleks? | Planned |
+| WEB-09 | Systematic Investigation & Technical Reporting | Bagaimana menginvestigasi perilaku sistem dan menghasilkan laporan yang dapat diverifikasi? | Planned |
+| WEB-10 | Source Code Analysis & System Research | Bagaimana meneliti source code dan membuktikan mekanisme serta penyebab kegagalan yang kompleks? | Planned |
 
 ### WEB-01 — HTTP Deep Dive
 
@@ -157,7 +157,7 @@ Pelajari satu pertanyaan utama pada satu waktu. Hubungkan request/response, clie
 
 Tidak perlu mempelajari semua kelas vulnerability sekaligus. Pilih satu data flow, pahami perilaku normalnya, lalu teliti kegagalan trust boundary dalam lab yang terisolasi.
 
-**Lab inti:** buat dan perbaiki satu contoh minimal dengan data dummy, bandingkan implementasi aman dan tidak aman, kemudian buktikan perbedaan melalui test dan log. Gunakan sandbox lokal atau lab resmi yang sesuai untuk setiap eksperimen.
+**Lab inti:** buat baseline mekanisme normal terlebih dahulu, lalu buat dan perbaiki satu contoh minimal dengan data dummy, bandingkan implementasi aman dan tidak aman, kemudian buktikan perbedaan melalui test dan log. Gunakan sandbox lokal atau lab resmi yang sesuai untuk setiap eksperimen.
 
 **Bukti pemahaman:** dapat menunjukkan bagaimana input berpindah dari source (asal data) ke sink (operasi yang menggunakan data), di mana validasi diperlukan, dan mengapa mitigation bekerja. Hindari menyimpulkan sebuah input berbahaya hanya berdasarkan nama field atau satu error response.
 
@@ -191,27 +191,27 @@ Tidak perlu mempelajari semua kelas vulnerability sekaligus. Pilih satu data flo
 
 **Bukti pemahaman:** mampu menunjukkan layer yang membuat keputusan, menjelaskan perbedaan interpretasi, dan membuktikan kebijakan aman tanpa mengandalkan WAF sebagai satu-satunya perlindungan.
 
-### WEB-09 — Systematic Assessment & Technical Reporting
+### WEB-09 — Systematic Investigation & Technical Reporting
 
-**Fokus:** program policy, in-scope/out-of-scope assets, batas pengujian, application mapping, threat modeling, test plan, manual verification, evidence collection, impact assessment, reporting, triage, responsible disclosure, remediation, retesting yang diizinkan, dan keterbatasan hasil pengujian.
+**Fokus:** system mapping, debugging, profiling, failure analysis, reproducibility, technical reporting. Untuk security assessment opsional: program policy, in-scope/out-of-scope assets, batas pengujian, application mapping, threat modeling, test plan, manual verification, evidence collection, impact assessment, reporting, triage, responsible disclosure, remediation, retesting yang diizinkan, dan keterbatasan hasil pengujian.
 
 **Perbedaan dengan Web Pentesting:** pentesting biasanya merupakan assessment dengan cakupan dan tujuan yang disepakati; Bug Bounty berfokus pada penemuan dan pelaporan vulnerability yang memenuhi kebijakan program. Kemampuan teknis web pentesting tetap digunakan sebagai fondasi.
 
 **Penerapan opsional — sebelum pengujian pada program nyata:** baca kebijakan terbaru, pastikan aset dan jenis pengujian diizinkan, pahami batas rate dan akses data, serta aturan pelaporan dan disclosure. Bila izin tidak jelas, jangan lakukan pengujian. Gunakan data dan akun uji yang diizinkan, minimalkan dampak, dan jangan mengakses data pengguna lain. Prioritaskan kualitas bukti, bukan jumlah laporan atau reward.
 
-**Lab inti:** lakukan assessment terhadap aplikasi dummy sendiri atau aplikasi training yang memberikan izin eksplisit. Tulis laporan yang membedakan fakta, hipotesis, risiko, dan keterbatasan. Tidak perlu mencari banyak temuan; satu temuan dengan root cause dan bukti yang jelas lebih berguna daripada daftar panjang tanpa validasi.
+**Lab inti:** investigasi perilaku normal, bottleneck, atau failure pada aplikasi sendiri; sebagai latihan opsional, lakukan security assessment terhadap aplikasi dummy sendiri atau aplikasi training yang memberikan izin eksplisit. Tulis laporan yang membedakan fakta, hipotesis, risiko, dan keterbatasan. Tidak perlu mencari banyak temuan; satu temuan dengan root cause dan bukti yang jelas lebih berguna daripada daftar panjang tanpa validasi.
 
 **Bukti pemahaman:** mampu menyusun pengujian yang sistematis, mereproduksi hasil, menjelaskan dampak, serta memverifikasi perbaikan tanpa merusak data atau layanan.
 
-### WEB-10 — Source Code Analysis & Vulnerability Research
+### WEB-10 — Source Code Analysis & System Research
 
-**Fokus:** source code reading, data flow dan trust analysis, reproduksi kelemahan yang terdokumentasi pada versi lab, patch comparison, regression testing, fuzzing terkontrol, dan responsible disclosure.
+**Fokus:** source code reading, runtime behavior, design decisions, correctness, performance, data flow dan trust analysis, reproduksi kelemahan yang terdokumentasi pada versi lab, patch comparison, regression testing, fuzzing terkontrol, dan responsible disclosure.
 
 **Lab inti:** pilih satu komponen open source atau aplikasi training yang dapat dijalankan secara lokal. Baca dokumentasi dan source code, pahami expected behavior, teliti sebuah hipotesis, catat bukti, dan analisis perbaikan.
 
 **Bukti pemahaman:** mampu menjelaskan penyebab kelemahan hingga mekanisme internal, membatasi kesimpulan sesuai bukti, dan menulis catatan riset yang dapat direproduksi. Menemukan vulnerability baru bukan syarat kelulusan.
 
-## 4. Supporting track — Cybersecurity yang lebih luas
+## 4. Supporting track — Systems & Infrastructure Engineering
 
 Supporting track bukan kurikulum wajib sebelum memulai Web & Application Engineering. Pelajari bagian yang diperlukan saat menemukan gap, lalu kembali ke main track. Setelah fondasi web lebih matang, lanjutkan eksplorasi bidang lain berdasarkan minat dan kebutuhan.
 
@@ -230,26 +230,33 @@ Supporting track bukan kurikulum wajib sebelum memulai Web & Application Enginee
 | Deployment | systemd, container, namespaces, cgroups, IAM | Bagaimana privilege, resource, dan network access dibatasi? |
 | Native vulnerability research | C, assembly, memory, ELF/PE, debugging | Bagaimana CPU dan OS menjalankan serta melindungi program? |
 
-### Arah perluasan jangka panjang — Cybersecurity
+### Arah perluasan jangka panjang — Systems & Infrastructure Engineering
 
-- **Linux & System Security:** kernel/user space, process/thread, syscall, file descriptor, UID/GID, capabilities, memory, signals, IPC, systemd, sandboxing, AppArmor/SELinux.
-- **Network & Protocol Security:** packet analysis, DNS trust, firewall, connection tracking, segmentation, VPN, IDS/IPS.
+- **Linux & Operating System Internals:** kernel/user space, process/thread, syscall, file descriptor, UID/GID, capabilities, memory, signals, IPC, systemd, sandboxing, AppArmor/SELinux.
+- **Networking & Protocol Internals:** packet analysis, DNS trust, firewall, connection tracking, segmentation, VPN, IDS/IPS.
 - **Cryptography & Identity:** hash, encryption, MAC, signature, key exchange, PKI, password security, federated identity.
-- **Infrastructure & Cloud Security:** container isolation, image supply chain, Kubernetes RBAC/network policy, cloud IAM, secret management, workload identity.
-- **Detection Engineering & Incident Response:** logs, metrics, traces, evidence, detection, incident triage, recovery.
-- **Low-Level Security & Reverse Engineering:** C, pointers, stack/heap, assembly, executable format, debugger, memory safety dan mitigations. Jalur spesialisasi lanjutan, bukan syarat memulai web.
+- **Containers, Orchestration & Cloud Infrastructure:** container isolation, image supply chain, Kubernetes RBAC/network policy, cloud IAM, secret management, workload identity.
+- **Observability & Reliability Engineering:** logs, metrics, traces, profiling, SLI/SLO, incident diagnosis, detection, recovery, capacity planning.
+- **Low-Level Programming & Reverse Engineering:** C, pointers, stack/heap, assembly, executable format, debugger, memory safety dan mitigations. Jalur spesialisasi lanjutan, bukan syarat memulai web.
 
-Gunakan `cybersecurity-roadmap.md` untuk rincian bidang tersebut. Jangan mengubah main track menjadi kewajiban menyelesaikan semua supporting topic.
+- **Storage & Database Internals:** filesystem, page cache, block storage, indexing, query execution, transactions, WAL, durability.
+- **Distributed Systems & System Design:** replication, partitioning, consistency, consensus, queues, retries, idempotency, failure recovery, scalability dan trade-off.
+- **Runtime & Performance:** event loop, scheduling, garbage collection, memory allocation, profiling, backpressure, resource limits.
+
+Gunakan `roadmap.md` sebagai referensi fondasi infrastruktur. `cybersecurity-roadmap.md` lama dapat disimpan sebagai arsip opsional, bukan jalur aktif. Jangan menjadikan semua supporting topic sebagai prasyarat main track.
 
 ## 5. Metode belajar setiap konsep
 
-### Security mindset — berlaku untuk kedua jalur
+### Hacker mindset — berlaku untuk kedua jalur
 
-Security mindset adalah kebiasaan berpikir kritis tentang asumsi dan batas kepercayaan, bukan sekadar pengetahuan nama vulnerability atau penggunaan tools. Praktikkan pertanyaan berikut secara proporsional pada setiap materi:
+Hacker mindset adalah kebiasaan mengeksplorasi sistem, memahami implementasi di balik abstraction, mempertanyakan asumsi, membuat hipotesis, dan membuktikannya. Security mindset adalah salah satu dimensinya, bersama performance, reliability, correctness, dan kreativitas engineering. Praktikkan pertanyaan berikut secara proporsional pada setiap materi:
 
 | Pertanyaan | Yang dicari |
 |---|---|
 | Bagaimana mekanisme seharusnya bekerja? | Expected behavior dan invariant |
+| Mengapa desain ini dipilih? | Constraint, alternative, trade-off |
+| Apa yang terjadi di balik abstraction? | Runtime, syscall, protocol, implementation |
+| Apa yang terjadi saat resource terbatas atau komponen gagal? | Performance, backpressure, reliability, recovery |
 | Siapa yang membuat dan mengontrol data? | Provenance, client-controlled input |
 | Di mana data berubah representasi atau makna? | Parsing, decoding, normalization, data flow |
 | Siapa yang dipercaya dan mengapa? | Trust model, identity, privilege |
@@ -404,10 +411,10 @@ MAIN TRACK — Web & Application Engineering
     WEB-04 Authorization & Access Control    Planned
     ... lanjut sesuai penguasaan konsep
 
-SUPPORTING TRACK — Cybersecurity
+SUPPORTING TRACK — Systems & Infrastructure Engineering
     Diperdalam paralel sesuai kebutuhan dan minat.
 
-SECURITY MINDSET
+HACKER MINDSET
     Diterapkan pada seluruh materi di kedua jalur.
 ```
 
@@ -419,7 +426,7 @@ SECURITY MINDSET
 engineering-labs/
 ├── engineering-labs-roadmap.md        # Roadmap aktif
 ├── roadmap.md                         # Fondasi infrastruktur (referensi)
-├── cybersecurity-roadmap.md           # Arah perluasan bidang Cybersecurity
+├── cybersecurity-roadmap.md           # Arsip opsional, bukan jalur aktif
 └── web-application/
     └── http-deep-dive/
         ├── app.js
@@ -428,7 +435,7 @@ engineering-labs/
         └── encoding-decoding-normalization.md
 ```
 
-`web-application/` adalah usulan nama direktori netral. Jika lab saat ini sudah berada pada direktori `web-security/`, tidak perlu memindahkan file sekarang; apabila ingin mengganti nama, sesuaikan path pada command dan dokumentasi. File dokumentasi dan directory lab sebelumnya tidak diubah oleh revisi roadmap ini. Pertahankan ID `WEB-01` sampai `WEB-10` agar referensi materi tetap konsisten. Roadmap aktif ini menggantikan fungsi roadmap lama yang berorientasi pentesting dan program reward; simpan versi lama sebagai arsip bila diperlukan. Nama resmi referensi eksternal dipertahankan.
+`web-application/` adalah usulan nama direktori netral. Jika lab saat ini sudah berada pada direktori `web-security/`, tidak perlu memindahkan file sekarang; apabila ingin mengganti nama, sesuaikan path pada command dan dokumentasi. File dokumentasi dan directory lab sebelumnya tidak diubah oleh revisi roadmap ini. Pertahankan ID `WEB-01` sampai `WEB-10` agar referensi materi tetap konsisten. Roadmap aktif ini berorientasi pada pemahaman sistem, bukan pentesting atau program reward; simpan versi lama sebagai arsip bila diperlukan. Nama resmi referensi eksternal dipertahankan.
 
 ### Status dan cara melanjutkan
 
