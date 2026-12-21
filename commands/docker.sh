@@ -5,4 +5,4 @@
   docker logs -f dns-axfr-lab
 
   # restart service after change configuration
-  docker compose restart dns
+  docker compose -f systems-infrastructure/networking/dns/axfr/compose.yml restart dns
