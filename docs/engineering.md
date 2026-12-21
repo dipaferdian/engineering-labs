@@ -8,6 +8,12 @@
 
 ---
 
+## Prinsip pembelajaran — Progressive Disclosure
+
+Mulai dari What, Why, How secara konseptual, hubungan antarkomponen, dan satu contoh sederhana. Prioritaskan pemahaman daripada kelengkapan. Detail internal, edge cases, security dan production diperdalam bila relevan atau diminta. Lab bersifat opsional; mulai dari observasi paling sederhana. Jangan menandai lab selesai tanpa konfirmasi. Roadmap adalah peta cakupan, bukan daftar yang harus dijelaskan sekaligus.
+
+Materi inti HTTP tersedia dalam [Request Processing](http-request-processing.md), [URL Parsing](url-path-query-string.md), [Encoding](encoding-decoding-normalization.md), dan [Headers & Cookies](http-headers-cookies.md). Versi teknis lengkap dipertahankan di folder `reference/`.
+
 ## 1. Gambaran Besar
 
 Sebelumnya kita mempelajari **bagaimana browser mencapai server**. Sekarang kita mempelajari **apa yang terjadi setelah request mencapai infrastruktur web**.
@@ -628,7 +634,7 @@ Pada akhir Tahap 16, kamu juga diharapkan mampu:
 - Menjalankan serta memperbarui service dengan konfigurasi, isolasi, dan pemulihan yang terencana.
 - Menjelaskan trade-off keputusan arsitektur serta membuktikannya melalui lab lokal.
 
-**Titik kelanjutan:** setelah memahami Tahap 1–7, lanjutkan ke Tahap 8 — HTTP Deep Dive. Mulai dari HTTP Message & Request Processing, URL Parsing, dan Encoding yang sudah tersedia. Jika ketiganya sudah dipahami, lanjutkan ke **HTTP Headers & Cookies** sebelum mempelajari message framing dan connection reuse.
+**Titik kelanjutan:** HTTP Message Framing merupakan topik yang terakhir dibahas. HTTP Connection Reuse dapat menjadi kelanjutan setelah konsep framing dipahami. Content-Type & Body Parsing serta HTTP Methods & Semantics tetap tercantum dalam roadmap; status penguasaan masing-masing belum dikonfirmasi.
 
 Gunakan urutan ini sebagai panduan belajar. Kembali ke fondasi bila muncul gap pemahaman dan lanjutkan ketika sudah bisa menjelaskan mental model serta memprediksi perilaku komponen yang sedang dipelajari.
 
