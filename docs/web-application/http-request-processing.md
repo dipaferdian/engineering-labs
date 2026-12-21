@@ -4,7 +4,7 @@
 >
 > Security Mindset: diterapkan pada setiap materi melalui analisis data flow, trust boundary, asumsi, dan bukti.
 >
-> Fondasi: [Roadmap Infrastruktur Web dan Arsitektur Server](../../docs/infrastructure-roadmap.md).
+> Fondasi: [Roadmap Infrastruktur Web dan Arsitektur Server](../../engineering.md).
 >
 > Prinsip: Depth over breadth. Mechanism over tools. Evidence over assumptions. Mastery over completion.
 
@@ -235,7 +235,7 @@ Gunakan Linux, Node.js 22 (atau versi yang mendukung API yang dipakai), curl, ss
 Dari root repository `engineering-labs`:
 
 ```bash
-cd web-application/http-deep-dive
+cd web-application/http/http-request-processing
 node --version
 curl --version
 sudo ss -ltnp '( sport = :9400 )'
@@ -245,12 +245,14 @@ sudo ss -ltnp '( sport = :9400 )'
 
 ```text
 engineering-labs/
+├── engineering.md
 ├── docs/
-│   └── infrastructure-roadmap.md
+│   └── web-application/
+│       └── http-request-processing.md
 └── web-application/
-    └── http-deep-dive/
-        ├── app.js
-        └── http-request-processing.md
+    └── http/
+        └── http-request-processing/
+            └── app.js
 ```
 
 ### Arsitektur dan data flow

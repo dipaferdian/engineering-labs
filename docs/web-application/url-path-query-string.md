@@ -414,14 +414,17 @@ Buktikan hubungan antara URL client, HTTP request target, `req.url`, hasil parsi
 
 ```text
 engineering-labs/
+├── engineering.md
 ├── docs/
-│   └── infrastructure-roadmap.md
+│   └── web-application/
+│       ├── http-request-processing.md
+│       └── url-path-query-string.md
 └── web-application/
-    └── http-deep-dive/
-        ├── app.js                       # HTTP inspection server sebelumnya
-        ├── http-request-processing.md
-        ├── url-parser.js                # Dibuat pada lab ini
-        └── url-path-query-string.md
+    └── http/
+        ├── http-request-processing/
+        │   └── app.js                   # HTTP Inspection Server
+        └── url-path-query-string/
+            └── url-parser.js
 ```
 
 | File | Siapa membuat / menggunakan | Fungsi |
@@ -436,10 +439,10 @@ Tidak ada credential yang diperlukan. Gunakan dummy data; server inspeksi mengem
 
 Dari root repository:
 
-Gunakan kembali `app.js` yang sudah tersedia di direktori lab.
+Gunakan kembali `app.js` dari folder `http-request-processing/`. Script URL parsing berada di folder `url-path-query-string/`.
 
 ```bash
-cd web-application/http-deep-dive
+cd web-application/http/url-path-query-string
 node --version
 curl --version
 sudo ss -ltnp '( sport = :9400 )'
@@ -448,7 +451,7 @@ sudo ss -ltnp '( sport = :9400 )'
 Jika server lama masih berjalan pada `127.0.0.1:9400`, gunakan server tersebut. Jika tidak ada listener, jalankan:
 
 ```bash
-node app.js
+node ../http-request-processing/app.js
 ```
 
 Expected output:
@@ -457,7 +460,7 @@ Expected output:
 Listening on http://127.0.0.1:9400
 ```
 
-Gunakan terminal kedua untuk curl. Jangan menghentikan process lain hanya karena port sedang terpakai; identifikasi pemiliknya melalui `ss` terlebih dahulu.
+Gunakan terminal kedua untuk curl. Untuk menjalankan `url-parser.js`, masuk ke folder `web-application/http/url-path-query-string/` dari root repository. Jangan menghentikan process lain hanya karena port sedang terpakai; identifikasi pemiliknya melalui `ss` terlebih dahulu.
 
 ### Arsitektur
 
@@ -780,7 +783,7 @@ URL query dapat tersimpan di history browser, server log, atau sistem observabil
 | Gejala | Layer / kemungkinan penyebab | Diagnosis dan tindakan |
 |---|---|---|
 | `curl: (7) Failed to connect` / connection refused | TCP: tidak ada listener atau salah alamat/port | Periksa `ss -ltnp`, terminal Node.js, dan URL |
-| `EADDRINUSE` ketika `node app.js` | Port sudah digunakan | Identifikasi process pemilik port; gunakan server lama jika memang lab ini |
+| `EADDRINUSE` ketika `node ../http-request-processing/app.js` | Port sudah digunakan | Identifikasi process pemilik port; gunakan server lama jika memang lab ini |
 | `ERR_INVALID_URL` | URL parser: input/base tidak sesuai sintaks atau tidak dapat di-resolve | Cetak input dan base, gunakan URL valid untuk eksperimen |
 | Port kosong setelah parsing | Default port atau port tidak ditulis | Bandingkan `url.protocol`, `url.port`, dan `url.href` |
 | Fragment hilang pada server | Client tidak memasukkannya ke request target normal | Bandingkan input URL dan `curl -v` |

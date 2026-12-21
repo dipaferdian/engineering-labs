@@ -263,18 +263,21 @@ Input untuk `set()` adalah nilai asli, bukan nilai yang telah di-percent-encode.
 
 ```text
 engineering-labs/
+├── engineering.md
 ├── docs/
-│   └── infrastructure-roadmap.md
+│   └── web-application/
+│       ├── http-request-processing.md
+│       ├── url-path-query-string.md
+│       └── encoding-decoding-normalization.md
 └── web-application/
-    └── http-deep-dive/
-        ├── app.js                     # HTTP Inspection Server sebelumnya
-        ├── http-request-processing.md
-        ├── url-path-query-string.md
-        ├── encoding-decoding-normalization.md
-        ├── decode-uri-component.js
-        ├── unicode.js
-        ├── encoding.js                # Dibuat pada Experiment 1
-        └── double-encoding.js
+    └── http/
+        ├── http-request-processing/
+        │   └── app.js                   # HTTP Inspection Server
+        └── encoding-decoding-normalization/
+            ├── decode-uri-component.js
+            ├── unicode.js
+            ├── encoding.js              # Dibuat pada Experiment 1
+            └── double-encoding.js
 ```
 
 ```text
@@ -296,13 +299,15 @@ Script `encoding.js` dan `double-encoding.js` dijalankan terpisah sebagai eksper
 Dari root repository:
 
 ```bash
-cd web-application/http-deep-dive
+cd web-application/http/encoding-decoding-normalization
 node --version
 curl --version
 sudo ss -ltnp '( sport = :9400 )'
 ```
 
-Jika server belum berjalan dan port tersedia, jalankan `node app.js` di terminal pertama. Jika sudah ada listener, pastikan listener tersebut memang server lab yang dimaksud. Jangan menghentikan service lain secara sembarangan.
+Jika server belum berjalan dan port tersedia, jalankan `node ../http-request-processing/app.js` di terminal pertama. Jika sudah ada listener, pastikan listener tersebut memang server lab yang dimaksud. Jangan menghentikan service lain secara sembarangan.
+
+Jalankan script eksperimen di folder `encoding-decoding-normalization/` pada terminal kedua. Dari root repository, gunakan `cd web-application/http/encoding-decoding-normalization`.
 
 ### Experiment 1 — Character dan byte
 

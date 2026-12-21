@@ -274,9 +274,9 @@ HTTP Client -> Proxy -> HTTP Parser -> Application
 
 **Materi:**
 
-- [HTTP Message & Request Processing](../web-application/http-deep-dive/http-request-processing.md)
-- [URL, Path, Query String & URL Parsing](../web-application/http-deep-dive/url-path-query-string.md)
-- [Encoding, Decoding & Normalization](../web-application/http-deep-dive/encoding-decoding-normalization.md)
+- [HTTP Message & Request Processing](docs/web-application/http-request-processing.md)
+- [URL, Path, Query String & URL Parsing](docs/web-application/url-path-query-string.md)
+- [Encoding, Decoding & Normalization](docs/web-application/encoding-decoding-normalization.md)
 
 ### Tahap 9 — Linux, Process, dan Application Runtime
 
