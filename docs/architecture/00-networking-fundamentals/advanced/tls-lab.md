@@ -1,5 +1,9 @@
 # TLS Lab — Nginx, Node.js dan OpenSSL
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.15-tls.md](../0.15-tls.md).
 > Lab A–D berurutan dan berbagi certificate/configuration; gunakan direktori terisolasi. Tidak perlu menjalankan seluruh lab sekaligus.
 

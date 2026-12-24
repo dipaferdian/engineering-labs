@@ -1,5 +1,9 @@
 # TCP Internals, Connection Lifecycle dan Diagnostics
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.14-tcp.md](../0.14-tcp.md).
 > Pendalaman sequence, acknowledgement, connection identity, NAT, teardown dan diagnostics; nomor section mengikuti catatan asal.
 

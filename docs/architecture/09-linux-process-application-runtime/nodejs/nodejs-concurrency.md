@@ -1,5 +1,14 @@
 # Node.js: Thread, Concurrency, dan Parallelism
 
+## Cara menggunakan dokumentasi ini
+
+Mulai dari problem dan mental model. Coba jawab dari ingatan sebelum membaca detail. Bagian teknis lengkap di bawah dipertahankan sebagai referensi; tidak wajib dikuasai sekaligus. Lab opsional dan hasilnya perlu diverifikasi sendiri.
+
+**Problem scenario:** Satu operasi CPU-bound membuat request lain tertunda.
+
+**Active recall:** Apa mekanisme yang terlibat? Bukti apa yang membedakan kemungkinan penyebab? Konsep sebelumnya apa yang relevan?
+
+
 ## 1. Execution model Node.js
 
 Node.js adalah JavaScript runtime yang menggunakan V8 dan libuv. Secara default, kode JavaScript aplikasi dieksekusi pada satu main thread. Namun, runtime Node.js secara keseluruhan bersifat multithreaded.

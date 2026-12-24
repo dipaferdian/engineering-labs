@@ -1,5 +1,9 @@
 # Socket Internals dan Linux Diagnostics
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.13-socket.md](../0.13-socket.md).
 > Pendalaman API, TCP states, Nginx, queue, concurrency dan troubleshooting. Nomor section mengikuti catatan asal.
 

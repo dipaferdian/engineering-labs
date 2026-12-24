@@ -1,5 +1,9 @@
 # DNS Components, Registrar, Provider dan Delegation
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.12-dns.md](../0.12-dns.md).
 > Baca setelah memahami materi inti; tidak wajib untuk menyelesaikan fundamentals.
 

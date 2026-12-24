@@ -1,5 +1,9 @@
 # Networking Fundamentals — Engineering Labs
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 Mulai dari 15 materi inti secara berurutan. Fokus pada mental model, kemudian observasi opsional. Folder `advanced/` adalah referensi pendalaman sesuai kebutuhan, bukan checklist wajib sebelum melanjutkan roadmap.
 
 ## Materi inti

@@ -1,5 +1,9 @@
 # TLS Internals — Handshake, PKI dan Cryptography
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.15-tls.md](../0.15-tls.md).
 > Pendalaman full certificate-based TLS 1.3, key exchange, cipher suite, record, forward secrecy dan session resumption. Nomor section mengikuti sumber awal.
 

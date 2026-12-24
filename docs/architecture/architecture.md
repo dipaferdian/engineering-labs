@@ -12,7 +12,12 @@
 
 Mulai dari What, Why, How secara konseptual, hubungan antarkomponen, dan satu contoh sederhana. Prioritaskan pemahaman daripada kelengkapan. Detail internal, edge cases, security dan production diperdalam bila relevan atau diminta. Lab bersifat opsional; mulai dari observasi paling sederhana. Jangan menandai lab selesai tanpa konfirmasi. Roadmap adalah peta cakupan, bukan daftar yang harus dijelaskan sekaligus.
 
-Materi inti HTTP tersedia dalam [Request Processing](http-request-processing.md), [URL Parsing](url-path-query-string.md), [Encoding](encoding-decoding-normalization.md), dan [Headers & Cookies](http-headers-cookies.md). Versi teknis lengkap dipertahankan di folder `reference/`.
+Materi inti HTTP tersedia dalam [Request Processing](08-http-deep-dive/8.1-http-request-processing.md), [URL Parsing](08-http-deep-dive/8.2-url-path-query-string.md), [Encoding](08-http-deep-dive/8.3-encoding-decoding-normalization.md), dan [Headers & Cookies](08-http-deep-dive/8.4-http-headers-cookies.md). Detail teknis dipertahankan dalam file topik masing-masing dan folder `advanced/` yang tersedia.
+
+
+## Metode penggunaan roadmap (problem-first)
+
+Gunakan [panduan belajar](LEARNING.md) dan [project instructions](PROJECT-INSTRUCTIONS.md). Tahap 0–16 tetap menjadi peta cakupan; detail teknis bukan syarat untuk maju. Mulai dari problem, lakukan active recall konsep lama, lalu observasi dan deep dive sesuai kebutuhan. Posisi terakhir: tahap 9; status penyelesaian tidak diubah.
 
 ## 1. Gambaran Besar
 

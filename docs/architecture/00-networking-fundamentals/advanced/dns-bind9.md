@@ -1,5 +1,9 @@
 # Authoritative DNS Server — BIND9
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.12-dns.md](../0.12-dns.md).
 > Konfigurasi dan output berasal dari catatan awal; tidak diuji ulang. Gunakan environment lab yang terisolasi, dan sesuaikan versi serta konfigurasi. Klaim tanggal atau kejadian historis di catatan belum diverifikasi ulang.
 

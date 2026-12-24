@@ -1,5 +1,9 @@
 # TLS Architecture — Reverse Proxy dan Mutual TLS
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.15-tls.md](../0.15-tls.md).
 > Pendalaman reverse proxy, SNI, ALPN, mTLS, production dan HTTPS lifecycle. Nomor section mengikuti sumber awal.
 

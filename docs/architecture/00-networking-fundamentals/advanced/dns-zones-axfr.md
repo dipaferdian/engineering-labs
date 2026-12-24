@@ -1,5 +1,9 @@
 # DNS Zone, SOA, NS dan Zone Transfer (AXFR)
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.12-dns.md](../0.12-dns.md).
 > Contoh domain dan output berasal dari catatan historis, bukan hasil query baru. Lakukan zone transfer hanya pada zone lab sendiri atau dengan izin eksplisit.
 

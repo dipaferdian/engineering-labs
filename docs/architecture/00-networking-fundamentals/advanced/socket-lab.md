@@ -1,5 +1,9 @@
 # Socket Lab — TCP, UDP dan System Call Tracing
 
+
+> **Referensi:** gunakan saat problem membutuhkan detail ini; tidak wajib dibaca atau dihafal berurutan.
+
+
 > Pendalaman opsional. Prerequisite: [0.13-socket.md](../0.13-socket.md).
 > Lab belum dikonfirmasi pada mesin pengguna. Lakukan eksperimen di loopback; hasil di bawah adalah ekspektasi.
 
