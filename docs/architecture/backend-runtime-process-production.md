@@ -1,5 +1,72 @@
 # Backend Runtime, Process & Production Service
 
+## Problem — Source code sudah di server, mengapa API belum berjalan?
+
+**Skenario ilustratif:** sebuah aplikasi Node.js sudah di-clone ke VPS. File `server.js` tersedia, tetapi client tidak dapat mengakses API. Setelah developer menjalankan `node server.js`, API dapat diakses. Ketika process dihentikan dengan `Ctrl+C`, API kembali tidak dapat diakses.
+
+Masalah berikutnya: bagaimana membuat aplikasi tetap tersedia tanpa bergantung pada terminal developer, serta dapat dijalankan kembali setelah kegagalan atau reboot?
+
+**Pertanyaan pemantik:** jika source code masih ada di disk, mengapa menghentikan process dapat membuat API tidak tersedia? Apa yang seharusnya bertanggung jawab menjalankan kembali process tersebut?
+
+### Core — Mental model
+
+- **What:** program adalah kode yang tersimpan; process adalah instance program yang sedang berjalan; service adalah functionality yang tersedia bagi pengguna atau sistem lain.
+- **Why:** keberadaan file tidak membuat operating system otomatis mengeksekusi program atau membuka listening socket.
+- **How:** runtime mengeksekusi program di dalam process. Application server membuka listening socket; kernel menangani resource dan network I/O. Service manager mengelola lifecycle process.
+- **Relationship:** Nginx meneruskan HTTP request, sedangkan systemd mengelola process. Keduanya memiliki tanggung jawab berbeda.
+
+```text
+Program di disk
+    | execution melalui runtime (mis. Node.js)
+    v
+Process (PID) ---- dikelola oleh systemd
+    | membuka listening socket
+    v
+HTTP service <---- Nginx (jika digunakan) <---- Client
+```
+
+### Peta belajar
+
+| Level | Fokus |
+|---|---|
+| Core | Bedakan program, runtime, process, socket, service, dan service manager. |
+| Practice | Temukan penyebab service tidak tersedia dengan `ps`, `ss`, `curl`, dan log. |
+| Reference | Rails/Puma, npm, unit systemd, alternatif process management, native executable dan static frontend. |
+
+### Practice — Diagnosis awal
+
+| Tahap | Penerapan pada skenario |
+|---|---|
+| Symptom | API tidak dapat diakses meskipun source code tersedia. |
+| Hypothesis | Process belum berjalan, berhenti, atau tidak membuka socket pada alamat/port yang diharapkan. |
+| Evidence | Periksa process dengan `ps`, socket dengan `ss -lntp`, lalu uji upstream secara langsung dengan `curl`. Jika dikelola systemd, periksa status dan journal. |
+| Root cause | Belum dapat ditentukan sebelum ada evidence; process yang tidak aktif berbeda dari process aktif yang gagal listen. |
+| Fix | Jalankan aplikasi atau perbaiki penyebab kegagalannya; gunakan service manager untuk mengelola lifecycle. |
+| Verification | Pastikan process dan socket tersedia serta HTTP response sesuai harapan. |
+
+### Lab opsional — Process vs listening socket
+
+Gunakan contoh `server.js` pada bagian 2 di lingkungan Linux lokal, bukan service production. Pastikan port 3000 belum dipakai. Prediksi terlebih dahulu apakah file, PID, dan listening socket akan tetap tersedia setelah process dihentikan.
+
+```bash
+# Terminal A
+node server.js
+```
+
+```bash
+# Terminal B — catat observasi sebelum dan setelah Ctrl+C di terminal A
+ls -l server.js
+ps aux | grep '[n]ode server.js'
+ss -lntp 'sport = :3000'
+curl -i http://127.0.0.1:3000/
+```
+
+Eksperimen ini membandingkan keadaan program di disk dengan process dan socket. `curl` saja tidak cukup untuk menentukan root cause; korelasikan dengan hasil `ps` dan `ss`. Tidak ada output aktual yang diasumsikan, dan lab belum dianggap selesai sebelum observasi dikonfirmasi.
+
+## Deep reference — Materi teknis (bagian 1–9)
+
+Bagian berikut mempertahankan penjelasan dan konfigurasi dari dokumentasi sebelumnya.
+
 ## 1. Konsep dasar
 
 Deployment backend bukan sekadar menempatkan source code di server. Program harus dieksekusi agar menjadi process yang dapat menyediakan service.
@@ -255,3 +322,18 @@ Production bukan berarti program tidak lagi dijalankan. Production berarti execu
 Nginx, PostgreSQL, Redis, Node.js, dan Rails pada deployment konvensional sama-sama menyediakan service melalui running process. Paket Linux seperti Nginx sering sudah menyertakan konfigurasi service manager, sedangkan aplikasi buatan sendiri biasanya membutuhkan konfigurasi deployment tersendiri.
 
 Konsep terkait untuk dipelajari berikutnya: daemon, process lifecycle, signal, graceful shutdown, socket, systemd, dan container.
+
+## Review — Related concepts dan Active Recall
+
+**Spiral learning:** hubungkan listening socket dengan TCP dan port; hubungkan HTTP request/response dengan process yang menangani request. Materi lanjutan yang relevan adalah signal dan graceful shutdown, lalu auto-deployment (lihat `vps-systemctl-github-webhook.md`).
+
+**Checkpoint diskusi:** tanyakan terlebih dahulu apakah ada pertanyaan mengenai materi yang baru dijelaskan. Bahas pertanyaan tersebut sampai learner siap. Jangan memulai Active Recall sebelum memperoleh respons dan kesiapan learner.
+
+### Active Recall (setelah checkpoint)
+
+1. Mengapa file `server.js` masih ada tetapi API tidak dapat diakses setelah process berhenti?
+2. Apa perbedaan tanggung jawab runtime Node.js, npm, systemd, dan Nginx?
+3. Jika process terlihat di `ps`, tetapi tidak ada listening socket pada port yang diharapkan, apa hipotesis dan evidence berikutnya?
+4. Apa perbedaan menjalankan service sekarang dan mengatur service agar dimulai saat boot?
+
+**Indikator pemahaman:** mampu menjelaskan rantai program → process → socket → service, memprediksi dampak penghentian process, serta memilih evidence yang relevan sebelum menyimpulkan root cause.

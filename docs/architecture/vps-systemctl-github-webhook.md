@@ -2,6 +2,89 @@
 
 Dokumentasi dasar Engineering Labs untuk memahami infrastructure deployment aplikasi Node.js di Linux. Fokusnya adalah fungsi setiap komponen dan hubungan antarkomponen, bukan sekadar menghafal perintah.
 
+## Problem — Git push berhasil, mengapa versi aplikasi di VPS tidak berubah?
+
+**Skenario ilustratif:** aplikasi Node.js berjalan di VPS Ubuntu dengan Nginx sebagai reverse proxy. Developer mengirim perubahan ke GitHub melalui `git push`, tetapi client masih menerima response aplikasi versi lama. Developer harus masuk melalui SSH, mengambil perubahan repository, lalu me-restart aplikasi secara manual setiap kali ada update.
+
+Bagaimana mengotomatisasi proses tersebut tanpa memberikan akses root kepada deployment script dan tanpa menerima sembarang request sebagai perintah deployment?
+
+**Pertanyaan pemantik:** jika repository GitHub sudah memiliki commit baru, mengapa source code dan running process di VPS belum tentu ikut berubah? Komponen mana yang memberi notifikasi, mengambil perubahan, dan menjalankan versi baru?
+
+### Core — Mental model
+
+- **What:** auto-deployment adalah rangkaian mekanisme yang mengubah event perubahan repository menjadi pembaruan aplikasi yang berjalan.
+- **Why:** repository GitHub, working tree VPS, dan running process memiliki state yang berbeda; `git push` saja tidak menyinkronkan ketiganya.
+- **How:** webhook memberi notifikasi, receiver memvalidasi event, deployment script mengambil perubahan melalui Git, dan systemd mengelola restart process.
+- **Relationship:** webhook secret mengautentikasi payload yang diterima, sedangkan Deploy Key atau PAT mengautentikasi akses ke repository ketika diperlukan. Nginx meneruskan traffic, bukan menjalankan deployment.
+
+```text
+Deployment flow:
+Git push -> GitHub -> Webhook -> Nginx -> Receiver :9000
+                                             |
+                                       validasi event
+                                             v
+                                         deploy.sh
+                                             | git pull
+                                             | systemctl --user restart
+                                             v
+                                      Application :3000
+
+Request flow:
+Client -> Nginx -> Application :3000
+```
+
+### Peta belajar
+
+| Level | Fokus |
+|---|---|
+| Core | Perbedaan infrastructure, event notification, authentication, automation script, reverse proxy, dan service management. |
+| Practice | Menelusuri commit baru dari GitHub sampai response aplikasi berubah; mendiagnosis kegagalan pada setiap tahap. |
+| Reference | Unit systemd, linger, SSH config, PAT, HMAC, deployment script, dan production safeguards. |
+
+### Practice — Diagnosis awal
+
+| Tahap | Penerapan pada skenario |
+|---|---|
+| Symptom | Git push berhasil, tetapi aplikasi masih memberikan response versi lama. |
+| Hypothesis | Webhook tidak sampai atau ditolak, `git pull` gagal, restart gagal, atau request menuju instance yang berbeda. |
+| Evidence | Periksa GitHub webhook delivery, journal receiver, commit lokal dengan `git log -1 --oneline`, status application service, dan HTTP response upstream. |
+| Root cause | Tentukan tahap pertama yang gagal berdasarkan evidence; HTTP 202 saja tidak membuktikan deployment selesai. |
+| Fix | Perbaiki tahap yang gagal, misalnya konfigurasi webhook, credential Git, atau unit service, sesuai hasil diagnosis. |
+| Verification | Pastikan commit lokal sesuai commit yang ditargetkan, service aktif, dan response aplikasi menunjukkan versi yang diharapkan. |
+
+### Lab opsional — Apakah source code baru berarti process sudah baru?
+
+Gunakan repository dan service khusus lab. Jangan menjalankan restart pada service production. Prasyarat: application service `webhook-demo.service` sudah tersedia, berjalan, dan memiliki endpoint yang menampilkan versi (misalnya `/version`). Webhook auto-deployment tidak boleh berjalan bersamaan selama eksperimen manual ini.
+
+Prediksi apa yang akan terjadi pada commit lokal, PID, dan HTTP response jika source code diperbarui tetapi process belum di-restart.
+
+```bash
+cd ~/apps/webhook-demo
+# Catat baseline
+git log -1 --oneline
+systemctl --user show webhook-demo.service -p MainPID
+curl -i http://127.0.0.1:3000/version
+
+# Ambil commit baru yang mengubah response /version
+# Gunakan repository lab dengan perubahan yang sudah diketahui.
+git pull --ff-only origin main
+git log -1 --oneline
+systemctl --user show webhook-demo.service -p MainPID
+curl -i http://127.0.0.1:3000/version
+
+# Restart, lalu ulangi observasi
+systemctl --user restart webhook-demo.service
+systemctl --user status webhook-demo.service
+systemctl --user show webhook-demo.service -p MainPID
+curl -i http://127.0.0.1:3000/version
+```
+
+Untuk eksperimen ini, gunakan aplikasi Node.js biasa tanpa hot reload yang membaca versi saat startup; jika versi dibaca dari disk pada setiap request, perilaku dapat berbeda. Jika service belum siap setelah restart, periksa status/log sebelum mengulangi request. Bandingkan tiga keadaan tersebut; jangan menganggap hasil prediksi sebagai hasil eksperimen. Endpoint `/version` merupakan prasyarat tambahan untuk lab, bukan klaim bahwa endpoint itu sudah tersedia di repository asli.
+
+## Deep reference — Materi teknis (bagian 1–9)
+
+Bagian berikut mempertahankan penjelasan dan konfigurasi dari dokumentasi sebelumnya.
+
 ## 1. VPS (Virtual Private Server)
 
 ### Apa itu?
@@ -301,3 +384,18 @@ VPS menyediakan tempat. Nginx mengelola traffic. systemd mengelola proses, dan s
 - [GitHub: Validating webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)
 - [GitHub: Managing personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 - [Nginx: Reverse proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
+
+## Review — Related concepts dan Active Recall
+
+**Spiral learning:** hubungkan webhook dengan HTTP request/response dan hubungan Nginx dengan upstream listening socket. Gunakan kembali mental model program → process → socket → service dari `backend-runtime-process-production.md` untuk memahami mengapa `git pull` dan restart adalah dua tindakan berbeda.
+
+**Checkpoint diskusi:** tanyakan terlebih dahulu apakah ada pertanyaan mengenai materi yang baru dijelaskan. Bahas pertanyaan tersebut sampai learner siap. Jangan memulai Active Recall sebelum memperoleh respons dan kesiapan learner.
+
+### Active Recall (setelah checkpoint)
+
+1. Mengapa `git push` tidak otomatis mengubah running process pada VPS?
+2. Mengapa webhook secret tidak dapat menggantikan Deploy Key atau PAT?
+3. Jika webhook menerima HTTP 202 tetapi aplikasi masih menampilkan versi lama, evidence apa yang akan diperiksa secara berurutan?
+4. Apa yang membedakan fungsi Nginx, systemd, systemctl, dan deployment script?
+
+**Indikator pemahaman:** mampu menjelaskan alur auto-deployment tanpa menghafal command, membedakan state repository dan process, serta menemukan tahap kegagalan berdasarkan evidence sebelum melakukan fix.
