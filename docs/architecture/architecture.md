@@ -17,7 +17,7 @@ Materi inti HTTP tersedia dalam [Request Processing](08-http-deep-dive/8.1-http-
 
 ## Metode penggunaan roadmap (problem-first)
 
-Gunakan [panduan belajar](LEARNING.md) dan [project instructions](PROJECT-INSTRUCTIONS.md). Tahap 0–16 tetap menjadi peta cakupan; detail teknis bukan syarat untuk maju. Mulai dari problem, lakukan active recall konsep lama, lalu observasi dan deep dive sesuai kebutuhan. Posisi terakhir: tahap 9; status penyelesaian tidak diubah.
+Gunakan [panduan belajar](LEARNING.md) dan [project instructions](PROJECT-INSTRUCTIONS.md). Tahap 0–16 tetap menjadi peta cakupan; detail teknis bukan syarat untuk maju. Mulai dari problem, lakukan active recall konsep lama, lalu observasi dan deep dive sesuai kebutuhan. Posisi pembelajaran ulang: tahap 0, materi 0.1 — Network Communication. Riwayat pembelajaran sebelumnya tidak dianggap sebagai konfirmasi penyelesaian lab.
 
 ## 1. Gambaran Besar
 
@@ -56,6 +56,18 @@ Backend A  Backend B   Backend C
 *Diagram tersebut hanya menunjukkan salah satu contoh arsitektur, bukan urutan yang selalu wajib digunakan. Fungsi Virtual Host, Reverse Proxy, TLS Termination, dan Load Balancer bisa digabung dalam satu komponen atau dipisahkan ke beberapa komponen.*
 
 ## 2. Roadmap Pembelajaran
+
+### Tahap 0 — Networking Fundamentals
+
+**Pertanyaan utama:** Bagaimana aplikasi berkomunikasi melalui jaringan, dari local delivery hingga internet?
+
+**Cakupan inti:** Network Communication, IP Address, Network Interface, Subnetting & CIDR, Routing, Default Gateway, NAT, DHCP, Static IP, MAC Address, ARP, DNS, Socket, TCP dan TLS.
+
+**Jalur belajar:** [Networking Fundamentals — 15 materi inti](00-networking-fundamentals/README.md).
+
+**Deep Reference:** [MAC Address & Internet Backbone](00-networking-fundamentals/advanced/mac-address-internet-backbone.md) — pendalaman 0.10 MAC Address, mencakup hop-by-hop delivery, Ethernet, kabel bawah laut, satelit, serta hubungan Layer 1–3. Dibaca sesuai kebutuhan, bukan prasyarat untuk maju.
+
+**Indikator pemahaman:** mampu memprediksi jalur packet, menjelaskan peran IP, MAC, routing dan socket, serta memilih observasi untuk diagnosis koneksi.
 
 ### Tahap 1 — Web Server
 
