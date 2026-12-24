@@ -169,7 +169,136 @@ curl -v --connect-timeout 5 http://test-instance-1-8lusdk:3000/health
 
 Hasil di atas adalah panduan diagnosis, bukan hasil eksperimen yang sudah dilakukan. Lab antar-instance belum diverifikasi.
 
-## 11. Kesimpulan
+## 11. Menentukan private IP address sendiri
+
+### Problem
+
+Apakah kita harus mendapatkan IP address dari ISP atau cloud provider untuk membangun private network sendiri? Tidak. Kita dapat menentukan private IPv4 address dan subnet sendiri dalam jaringan yang kita kelola, selama tidak terjadi konflik alamat atau routing dan network infrastructure mendukung konfigurasi tersebut.
+
+### 11.1. RFC 1918 — Private IPv4 address space
+
+RFC 1918 menyediakan tiga blok alamat IPv4 untuk penggunaan privat:
+
+| Network (CIDR) | Rentang alamat |
+|---|---|
+| `10.0.0.0/8` | `10.0.0.0` – `10.255.255.255` |
+| `172.16.0.0/12` | `172.16.0.0` – `172.31.255.255` |
+| `192.168.0.0/16` | `192.168.0.0` – `192.168.255.255` |
+
+Alamat tersebut tidak memerlukan alokasi individual dari ISP dan tidak dimaksudkan untuk dirutekan secara global di public internet. Jaringan yang terpisah dapat menggunakan alamat yang sama. Namun, overlapping subnet dapat menimbulkan routing conflict ketika jaringan tersebut dihubungkan, misalnya melalui VPN.
+
+### 11.2. Contoh subnet buatan sendiri
+
+Misalnya kita memilih `10.20.30.0/24` untuk backend infrastructure:
+
+```text
+Private Network: 10.20.30.0/24
+       |
+       +-- Application Server : 10.20.30.10
+       +-- PostgreSQL         : 10.20.30.20
+       +-- Redis              : 10.20.30.30
+```
+
+| Komponen | Nilai |
+|---|---|
+| Network address | `10.20.30.0` |
+| Prefix length | `/24` |
+| Subnet mask | `255.255.255.0` |
+| Host address range | `10.20.30.1` – `10.20.30.254` |
+| Broadcast address | `10.20.30.255` |
+
+Pada subnet `/24` biasa, terdapat 254 alamat host, sebelum memperhitungkan alamat tambahan yang mungkin dicadangkan oleh provider. Setiap IP harus unik dalam subnet yang sama. Contoh di atas merupakan desain ilustratif, bukan konfigurasi aktual network `backend` pada lab.
+
+### 11.3. Menetapkan IP address di Linux
+
+Contoh static IP configuration pada network interface yang kita kelola:
+
+```bash
+# Identifikasi network interface
+ip -br addr
+
+# Tambahkan alamat IPv4
+sudo ip addr add 10.20.30.10/24 dev eth0
+
+# Verifikasi alamat dan routing table
+ip addr show dev eth0
+ip route
+```
+
+- `10.20.30.10`: alamat IPv4 yang dipilih.
+- `/24`: prefix length yang menentukan bagian network dari alamat.
+- `eth0`: network interface contoh; sesuaikan dengan interface sebenarnya.
+
+Perintah `ip addr add` menambahkan alamat, bukan mengganti alamat lama. Konfigurasi runtime ini umumnya tidak bertahan setelah reboot. Gunakan network manager yang sesuai untuk konfigurasi permanen.
+
+**Penting:** lakukan perubahan pada interface lab yang terisolasi. Jangan menetapkan IP sembarangan pada interface VPS atau interface yang sedang digunakan untuk SSH. Provider dapat membatasi alamat yang diizinkan, dan perubahan routing dapat mengganggu koneksi.
+
+Untuk menghapus alamat tambahan tersebut:
+
+```bash
+sudo ip addr del 10.20.30.10/24 dev eth0
+```
+
+### 11.4. Mengapa menetapkan IP saja tidak cukup?
+
+IP address merupakan alamat logis pada Layer 3. Menetapkan alamat pada interface tidak otomatis menciptakan jaringan atau membuat perangkat lain dapat menjangkaunya.
+
+Untuk komunikasi langsung pada subnet IPv4 yang sama melalui Ethernet, kedua perangkat membutuhkan konektivitas Layer 2 yang sesuai. ARP digunakan untuk menemukan link-layer address tujuan. Untuk komunikasi melalui subnet berbeda, dibutuhkan routing dan jalur balik yang sesuai. Firewall juga harus mengizinkan traffic yang diperlukan.
+
+| Komponen | Tanggung jawab |
+|---|---|
+| IP address | Alamat logis pada network interface |
+| Subnet | Mendefinisikan kelompok alamat dan prefix network |
+| Network infrastructure | Menyediakan jalur komunikasi antarperangkat |
+| ARP | Resolusi alamat IPv4 ke MAC address pada link Ethernet lokal |
+| Routing | Menentukan jalur atau next hop menuju destination |
+| Firewall | Mengontrol traffic yang diizinkan |
+
+### 11.5. Bagaimana jika menggunakan IP di luar RFC 1918?
+
+Secara teknis, Linux dapat menerima alamat seperti `11.22.33.10/24`. Namun, alamat tersebut berada dalam public address space, bukan private address space RFC 1918.
+
+Menggunakannya secara internal tanpa hak atas blok tersebut dapat menyebabkan routing conflict, misalnya ketika host mencoba mengakses alamat publik yang sebenarnya tetapi kernel memilih local route. Gunakan blok RFC 1918 untuk private IPv4 network biasa. Tidak semua alamat di luar RFC 1918 merupakan alamat publik yang dapat digunakan; terdapat pula address space khusus seperti loopback dan link-local.
+
+### 11.6. Hubungan dengan cloud private network
+
+| Mekanisme | Penentu alamat |
+|---|---|
+| Provider-managed network | Cloud provider mengelola alokasi alamat |
+| User-configured subnet | Pengguna memilih subnet sesuai batasan provider |
+| DHCP | DHCP server memberikan konfigurasi alamat secara otomatis |
+| Static IP configuration | Alamat dikonfigurasi secara manual atau melalui mekanisme provider |
+
+Mekanisme di atas tidak selalu saling eksklusif. Sebagai contoh, provider dapat mengalokasikan alamat dari subnet pilihan pengguna melalui DHCP.
+
+Pada lab `backend`, kemampuan menentukan custom subnet atau static private IP belum diverifikasi. Hostname internal yang diberikan provider tidak membuktikan bahwa pengguna dapat bebas mengubah alamat interface. Periksa dokumentasi provider sebelum melakukan konfigurasi manual.
+
+### 11.7. Diagnosis dan verifikasi
+
+Jika dua host pada jaringan lab sudah dikonfigurasi dengan alamat yang sesuai, tetapi gagal berkomunikasi, periksa alamat, route, konektivitas, dan firewall.
+
+```bash
+ip -br addr
+ip route get 10.20.30.20
+ping -c 3 10.20.30.20
+ip neigh
+```
+
+`ip route get` menunjukkan route yang dipilih kernel; `ip neigh` menampilkan neighbor cache (termasuk entri ARP untuk IPv4). `ping` menguji komunikasi ICMP, bukan availability aplikasi. Kegagalan ping tidak selalu berarti TCP juga gagal.
+
+Contoh perintah ini merupakan panduan diagnosis, bukan hasil eksperimen yang telah dilakukan.
+
+### 11.8. Core mental model
+
+Kita dapat menentukan alamat IP privat sendiri, tetapi IP address, subnet, network infrastructure, dan routing memiliki tanggung jawab berbeda. Alamat yang valid tidak menjamin konektivitas.
+
+Pertanyaan recall untuk sesi berikutnya:
+
+- Mengapa dua private network yang terpisah dapat menggunakan IP address yang sama?
+- Mengapa menambahkan IP address ke interface belum tentu membuat host lain dapat mengaksesnya?
+- Apa yang terjadi jika dua jaringan dengan subnet yang overlap dihubungkan?
+
+## 12. Kesimpulan
 
 Public Network menghubungkan service dengan dunia luar, sedangkan Private Network menyediakan jalur komunikasi internal antar-instance. Nginx mengelola HTTP traffic, systemd mengelola proses, dan aplikasi membuka socket untuk menerima koneksi.
 
@@ -181,5 +310,6 @@ Private Network merupakan fondasi multi-tier architecture, microservices, dan di
 - Node.js HTTP API: https://nodejs.org/api/http.html
 - Linux `ss`: `man ss`
 - Linux `getent`: `man getent`
+- Linux IP configuration dan routing: `man ip-address`, `man ip-route`, `man ip-neighbour`
 
 RFC 1918 menjelaskan private IPv4 address space, bukan implementasi private network spesifik provider.
