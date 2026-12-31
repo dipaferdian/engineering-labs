@@ -1,0 +1,36 @@
+server {
+    listen 127.0.0.1:8080 default_server;
+    server_name _;
+
+    return 404 "Unknown Virtual Host\n";
+}
+
+server {
+    listen 127.0.0.1:8080;
+    server_name blog.lab.test;
+
+    root /var/www/blog;
+    index index.html;
+
+    access_log /var/log/nginx/blog.access.log;
+}
+
+server {
+    listen 127.0.0.1:8080;
+    server_name shop.lab.test;
+
+    root /var/www/shop;
+    index index.html;
+
+    access_log /var/log/nginx/shop.access.log;
+}
+
+server {
+    listen 127.0.0.1:8080;
+    server_name admin.lab.test;
+
+    root /var/www/admin;
+    index index.html;
+
+    access_log /var/log/nginx/admin.access.log;
+}
